@@ -59,11 +59,12 @@ time. After each step, ask me what I see before you go on.
 
 ## Private
 
-Nothing leaves your computer. There's no account and no cloud, and nothing is sent anywhere: not your plans, not
-your hours, not how you use the app.
-
-Your days are kept in your Documents folder. Before the first change of each day, Time Sight saves a backup copy. You
-can export everything as one file, to keep or to move to another computer.
+- Nothing leaves your computer.
+- There's no cloud, and nothing gets sent anywhere.
+- Your data is kept on your hard drive.
+- Time Sight saves daily backups of your data.
+- You can export all your data as one file.
+- The code is open, so you can check all of this yourself.
 
 ## Free and open source
 
