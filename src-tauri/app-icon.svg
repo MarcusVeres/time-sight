@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <!-- Time Sight: an eye resting on an hourglass. Flat, Marcus Dark colours (2026-12-18). Changed? Run
+       npx tauri icon src-tauri/app-icon.svg, then keep only the files already in icons/ (it adds android/, ios/, 64x64). -->
+  <rect x="32" y="32" width="960" height="960" rx="220" fill="#002b36"/>
+  <g transform="translate(0 -109)">
+    <clipPath id="e380"><path d="M232.0 380 Q512 160 792.0 380 Q512 600 232.0 380 Z"/></clipPath>
+    <path d="M232.0 380 Q512 160 792.0 380 Q512 600 232.0 380 Z" fill="#fdf6e3"/>
+    <g clip-path="url(#e380)"><circle cx="512" cy="380" r="104" fill="#268bd2"/><circle cx="512" cy="380" r="49" fill="#002b36"/>
+    <circle cx="547" cy="345" r="21" fill="#fdf6e3"/></g>
+    <g transform="translate(512 512) scale(1.15) translate(-512 -512)">
+    <path d="M352 548 H672 C672 640 540 680 528 716 C540 752 672 792 672 884 H352 C352 792 484 752 496 716 C484 680 352 640 352 548 Z" fill="#073642" stroke="#fdf6e3" stroke-width="28" stroke-linejoin="round"/>
+    <path d="M436 632 H588 C566 668 530 690 512 700 C494 690 458 668 436 632 Z" fill="#b58900"/>
+    <line x1="512" y1="700" x2="512" y2="808" stroke="#b58900" stroke-width="12" stroke-linecap="round"/>
+    <path d="M392 870 C430 822 470 800 512 796 C554 800 594 822 632 870 Z" fill="#b58900"/>
+    <rect x="316" y="512" width="392" height="44" rx="18" fill="#fdf6e3"/>
+    <rect x="316" y="868" width="392" height="44" rx="18" fill="#fdf6e3"/>
+    </g>
+  </g>
+</svg>

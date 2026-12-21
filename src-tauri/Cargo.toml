@@ -1,0 +1,35 @@
+[package]
+name = "time-sight"
+version = "0.2.0"
+description = "Time Sight: see where your time goes. A calm, offline planner."
+license = "AGPL-3.0-or-later"
+authors = ["Time Sight contributors"]
+publish = false
+edition = "2024"
+
+[lib]
+# The `_lib` suffix keeps the lib's name apart from the bin's (a Windows issue:
+# https://github.com/rust-lang/cargo/issues/8519)
+name = "timesight_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-opener = "2"
+tauri-plugin-dialog = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rusqlite = { version = "0.44.0", features = ["bundled", "backup"] }
+zip = { version = "9.9.0", default-features = false, features = ["deflate"] }
+trash = "5.4.0"
+
+# https://tauri.app/concept/size/#cargo-configuration
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = 3
+panic = "abort"
+strip = true

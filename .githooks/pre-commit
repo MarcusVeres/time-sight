@@ -1,0 +1,4 @@
+#!/bin/sh
+# PRIVACY GUARD: refuses a commit that carries real data (see tools/privacy-check.mjs).
+# Turned on per clone with: git config core.hooksPath .githooks
+exec node --no-warnings tools/privacy-check.mjs --staged

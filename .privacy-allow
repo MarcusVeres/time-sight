@@ -1,0 +1,16 @@
+# What tools/privacy-check.mjs may let through. Only generic, made-up or public things belong here.
+# path: <prefix>   data or picture files allowed under this path
+# text: <phrase>   a generic phrase allowed even if one of the owner's cores also holds it
+
+path: src-tauri/icons/
+path: static/favicon.png
+path: docs/screenshots/
+text: Marcus Dark
+text: Marcus Bright
+text: marcus-dark
+text: marcus-bright
+# The apps' own names, and a type every core starts with (types.ts):
+text: All Sight
+text: Time Sight
+text: B Keeper
+text: Friends + family

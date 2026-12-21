@@ -1,0 +1,3 @@
+#!/bin/sh
+# PRIVACY GUARD: refuses a commit message that carries real data (see tools/privacy-check.mjs).
+exec node --no-warnings tools/privacy-check.mjs --message "$1"

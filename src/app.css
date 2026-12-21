@@ -1,0 +1,114 @@
+/* The app's styles: Tailwind 4, the palettes, the paper and the unit. The screen's own styles live in its components
+   (src/lib/components/plan/); the title screen's forms use the classes at the end.
+   PALETTES: one block each, every colour named there and nowhere else (from the first design's mockup). lib/look.ts picks one with data-theme.
+   THE UNIT: --u, a quarter hour, whole pixels (lib/units.ts sets it). Sizes are multiples of it.
+   Component classes are unlayered, so they beat Tailwind's utilities. */
+@import "tailwindcss";
+@import "@fontsource/klee-one/400.css";
+@import "@fontsource/klee-one/600.css";
+@import "@fontsource/ibm-plex-sans/400.css";
+@import "@fontsource/ibm-plex-sans/600.css";
+@import "@fontsource/atkinson-hyperlegible/400.css";
+@import "@fontsource/atkinson-hyperlegible/700.css";
+
+/* ---------- themes ---------- */
+:root[data-theme="crayola-light"]{
+  color-scheme:light;
+  --bg:#ffffff; --surface:#ffffff; --line2:#e2e2de; --ink:#17191c; --text:#30343a; --soft:#5b6066; --faint:#6a6f75; --sleep-line:#8d8d8d; --tile:#f4f4f2;
+  --pat:rgba(23,25,28,1); --hover:brightness(.97) saturate(1.15); --lift:0 10px 24px -10px rgba(0,0,0,.35); --shade:0 1px 0 rgba(0,0,0,.01), 0 10px 22px -16px rgba(0,0,0,.09);
+  --c1:#1f75fe; --c2:#7366bd; --c3:#c0448f; --c4:#f2b21b; --c5:#1cac78; --c6:#1dacd6; --c7:#ff7538; --c8:#ee204d; --c9:#8db600; --cnew:#95918c;
+  --tint:9%; --pencil-line:50%; --box:40%;
+}
+:root[data-theme="paper"]{
+  color-scheme:light;
+  --bg:#fafafa; --surface:#ffffff; --line2:#dcdee1; --ink:#15181b; --text:#2f3439; --soft:#5a6066; --faint:#686e74; --sleep-line:#8f8f8f; --tile:#f1f2f3;
+  --pat:rgba(21,24,27,1); --hover:brightness(.97) saturate(1.15); --lift:0 10px 24px -10px rgba(0,0,0,.35); --shade:0 1px 0 rgba(0,0,0,.01), 0 10px 22px -16px rgba(0,0,0,.09);
+  --c1:#0a84ff; --c2:#7d3cff; --c3:#ff2d87; --c4:#f5b800; --c5:#00b35a; --c6:#00b4d8; --c7:#ff6a00; --c8:#ff3b30; --c9:#8fb800; --cnew:#8e8e93;
+  --tint:9%; --pencil-line:50%; --box:40%;
+}
+:root[data-theme="solar-light"]{
+  color-scheme:light;
+  --bg:#fdf6e3; --surface:#fffdf5; --line2:#e4dcc5; --ink:#002b36; --text:#21414a; --soft:#586e75; --faint:#576f75; --sleep-line:#8e8e8e; --tile:#f5eed9;
+  --pat:rgba(0,43,54,1); --hover:brightness(.97) saturate(1.15); --lift:0 10px 24px -10px rgba(0,0,0,.3); --shade:0 1px 0 rgba(0,0,0,.01), 0 10px 22px -16px rgba(0,0,0,.08);
+  --c1:#268bd2; --c2:#6c71c4; --c3:#d33682; --c4:#b58900; --c5:#859900; --c6:#2aa198; --c7:#cb4b16; --c8:#dc322f; --c9:#a3b300; --cnew:#93a1a1;
+  --tint:11%; --pencil-line:55%; --box:40%;
+}
+:root, :root[data-theme="solar-dark"]{
+  color-scheme:dark;
+  --bg:#002b36; --surface:#073642; --line2:#124b5a; --ink:#fdf6e3; --text:#c9d3d1; --soft:#93a1a1; --faint:#869fa4; --sleep-line:#6f6f6f; --tile:#04313d;
+  --pat:rgba(253,246,227,1); --hover:brightness(1.2); --lift:0 10px 26px -8px rgba(0,0,0,.7); --shade:0 1px 0 rgba(0,0,0,.06), 0 12px 24px -14px rgba(0,0,0,.19);
+  --c1:#268bd2; --c2:#6c71c4; --c3:#d33682; --c4:#b58900; --c5:#859900; --c6:#2aa198; --c7:#cb4b16; --c8:#dc322f; --c9:#a3b300; --cnew:#839496;
+  --tint:16%; --pencil-line:50%; --box:58%; --on-lived:#fff;
+}
+:root[data-theme="night"]{
+  color-scheme:dark;
+  --bg:#121315; --surface:#1d2024; --line2:#2f3338; --ink:#f1f3f5; --text:#c8ccd1; --soft:#a1a7ae; --faint:#82898f; --sleep-line:#6e6e6e; --tile:#18191c;
+  --pat:rgba(241,243,245,1); --hover:brightness(1.22); --lift:0 10px 26px -8px rgba(0,0,0,.8); --shade:0 1px 0 rgba(0,0,0,.1), 0 12px 24px -14px rgba(0,0,0,.21);
+  --c1:#4da3ff; --c2:#a07bff; --c3:#ff5ea6; --c4:#ffd23f; --c5:#2fd27a; --c6:#33d1ee; --c7:#ff8a3d; --c8:#ff5a52; --c9:#b8e03a; --cnew:#9a9aa0;
+  --tint:12%; --pencil-line:42%; --box:55%;
+}
+:root[data-theme="crayola-dark"]{
+  color-scheme:dark;
+  --bg:#141414; --surface:#202020; --line2:#333; --ink:#f7f5ef; --text:#d2cfc8; --soft:#aeaba4; --faint:#8b8881; --sleep-line:#757575; --tile:#1a1a1a;
+  --pat:rgba(247,245,239,1); --hover:brightness(1.22); --lift:0 10px 26px -8px rgba(0,0,0,.8); --shade:0 1px 0 rgba(0,0,0,.1), 0 12px 24px -14px rgba(0,0,0,.21);
+  --c1:#3f8cff; --c2:#9c8fe0; --c3:#e05aa8; --c4:#fcd975; --c5:#2bd38e; --c6:#3fc8ef; --c7:#ff8a50; --c8:#ff4f73; --c9:#b5e550; --cnew:#a8a49e;
+  --tint:12%; --pencil-line:42%; --box:55%;
+}
+:root{ --on1:#fff; --on2:#fff; --on3:#fff; --on4:#1b1b1b; --on5:#fff; --on6:#0f2329; --on7:#1b1b1b; --on8:#fff; --on9:#1b1b1b; --onnew:#fff; }
+:root{ --sys:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif; }
+:root, :root[data-type="sans"]{ --hand:var(--sys); --ui:var(--sys); }
+:root[data-type="plex"]{ --hand:"IBM Plex Sans",var(--sys); --ui:"IBM Plex Sans",var(--sys); }
+:root[data-type="atkinson"]{ --hand:"Atkinson Hyperlegible",var(--sys); --ui:"Atkinson Hyperlegible",var(--sys); }
+:root[data-type="mixed"]{ --hand:"Klee One",serif; --ui:var(--sys); }
+:root[data-type="hand"]{ --hand:"Klee One",serif; --ui:"Klee One",serif; }
+
+/* ---------- the grid ---------- */
+:root{ --u:11px; --z:1; --dw:80px; --pa:.02; --fs:1; --hs:1; --calu:73; }
+:root{ --c0:var(--cnew); } /* a project without a type, coloured by type: grey */
+:root[data-pattern="grid"]{ --paper:linear-gradient(to right, rgb(from var(--pat) r g b / var(--pa)) 1px, transparent 1px), linear-gradient(to bottom, rgb(from var(--pat) r g b / var(--pa)) 1px, transparent 1px); --pp:0 0; --ps:var(--u) var(--u); }
+:root[data-pattern="dots"]{ --paper:radial-gradient(circle at center, rgb(from var(--pat) r g b / calc(var(--pa) * 1.8)) 1px, transparent 1.4px); --pp:calc(var(--u) / -2) calc(var(--u) / -2); --ps:var(--u) var(--u); }
+:root[data-pattern="ruled"]{ --paper:linear-gradient(to bottom, rgb(from var(--pat) r g b / var(--pa)) 1px, transparent 1px); --pp:0 0; --ps:var(--u) var(--u); }
+:root[data-pattern="hours"]{ --paper:linear-gradient(to right, rgb(from var(--pat) r g b / var(--pa)) 1px, transparent 1px), linear-gradient(to bottom, rgb(from var(--pat) r g b / var(--pa)) 1px, transparent 1px); --pp:0 0; --ps:calc(var(--u) * 4) calc(var(--u) * 4); }
+:root[data-pattern="none"]{ --paper:none; --pp:0 0; --ps:var(--u) var(--u); }
+.paper{background-color:var(--bg); background-image:var(--paper); background-size:var(--ps); background-position:var(--pp); background-attachment:fixed}
+.paper-local{background-color:var(--bg); background-image:var(--paper); background-size:var(--ps); background-position:var(--pp)}
+
+
+/* the title screen's names, on the palette */
+:root{
+  --backdrop:var(--bg); --card:var(--surface); --line:var(--line2); --field-line:var(--soft); --strong:var(--ink); --body:var(--text);
+  --action:var(--ink); --on-action:var(--bg); --danger:light-dark(#b3261e, #ff9a91); --on-danger:light-dark(#ffffff, #2b0906);
+}
+@theme inline {
+  --color-backdrop: var(--backdrop);
+  --color-card: var(--card);
+  --color-line: var(--line);
+  --color-strong: var(--strong);
+  --color-body: var(--body);
+  --color-faint: var(--faint);
+  --color-danger: var(--danger);
+}
+
+*{box-sizing:border-box}
+body{margin:0; background:var(--bg); color:var(--text); font-family:var(--ui); font-variant-numeric:tabular-nums}
+button,input,select{font:inherit; color:inherit}
+:focus-visible{outline:2px solid var(--soft); outline-offset:1px}
+
+.card { @apply bg-card shadow-sm; border: 1px solid var(--line); }
+.button {
+  @apply inline-flex cursor-pointer items-center justify-center px-5 py-2 text-sm font-medium;
+  background: var(--action);
+  color: var(--on-action);
+  border: 1px solid transparent;
+  transition: transform 120ms ease;
+}
+.button:active { transform: scale(0.96); }
+.button:disabled { cursor: default; opacity: 0.45; }
+.button.quiet { background: transparent; color: var(--strong); border-color: var(--field-line); }
+.button.danger { background: var(--danger); color: var(--on-danger); }
+.link { @apply cursor-pointer text-strong underline underline-offset-2; }
+.field { @apply bg-card px-3 py-2 text-strong; border: 1px solid var(--field-line); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
