@@ -1,0 +1,45 @@
+# RELEASE: a tag like v0.3.0 builds the Windows installer, after the tests, and puts it in a DRAFT release. Nothing goes
+# out until the draft is published by hand. The version comes from src-tauri/Cargo.toml (keep the tag the same).
+# A value holding ": " must be quoted, or GitHub rejects the whole file.
+
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    name: Windows installer
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+      - run: npm ci
+      - run: npm test
+      - uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          tagName: v__VERSION__
+          releaseName: "Time Sight v__VERSION__"
+          releaseDraft: true
+          prerelease: false
+          args: --bundles nsis
+          releaseBody: |
+            Download **Time Sight_*_x64-setup.exe** below and run it.
+
+            Windows may say it protected your PC, because the app isn't signed yet: click **More info**, then **Run anyway**.
+            Then open Time Sight and choose **Demo** to look around, or **New** to start your own.

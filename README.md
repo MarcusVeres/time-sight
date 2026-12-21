@@ -1,61 +1,77 @@
-# Time Sight
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/start-dark.webp">
+    <img src="docs/screenshots/start-light.webp" alt="A first chapter drawn on a map of the coming months, then a week of plans in Time Sight" width="800">
+  </picture>
+</p>
 
-**See where your time goes, and decide where it goes next.** A calm planner for your days, on your own computer.
+<h1 align="center">Time Sight</h1>
 
-Pencil in what you'd like to do; tick off what you did. Time Sight shows you what your days were made of, in chapters of
-your life: a week, a month, a season. Roam the year as a map, mark the days that matter, and see what all your hours
-add up to. No scores, no streaks, no pressure.
+<p align="center"><b>See where your time goes.</b><br>Free. Open source. Private.</p>
 
-- **Yours alone.** Everything stays on your computer: no account, no cloud, nothing sent anywhere. A day's first change
-  makes a backup, checked before an older one goes.
-- **Free and open source**, for everyone, under the GNU AGPL v3 or later.
-- **Early days.** It's made and used on Windows first. A demo, from the title screen, shows a made-up life to poke around in.
+<p align="center"><a href="https://github.com/MarcusVeres/time-sight/releases/latest"><b>Download for Windows</b></a></p>
 
-Tauri 2 (a thin Rust shell) + Svelte 5 + TypeScript, on SQLite. Everything one person keeps is a *core*: a folder with
-the database, its backups and its files.
+## Plan your days
 
-## Run from source
+Pencil in what you'd like to do, a week or a month at a time.
 
-Needs Node 22.13+, [Rust](https://rustup.rs) and the platform's build tools (Windows: the Visual Studio C++ build tools
-and WebView2; macOS: `xcode-select --install`).
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/plan-dark.webp">
+  <img src="docs/screenshots/plan-light.webp" alt="A week of plans: running in the mornings, writing and cooking in the evenings">
+</picture>
 
-```sh
-npm ci
-git config core.hooksPath .githooks   # once per clone: the privacy guard, before every commit
-npm run tauri dev                     # opens the app; the first start compiles the Rust shell (a few minutes)
+## See your year
+
+Every day, every chapter, and the days that matter, on one map.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/roam-dark.webp">
+  <img src="docs/screenshots/roam-light.webp" alt="A year as a map: a dot for each day, sized by its hours, with chapters as bands">
+</picture>
+
+## See where your time went
+
+Your hours by month, by project and by chapter.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/stats-dark.webp">
+  <img src="docs/screenshots/stats-light.webp" alt="Stats: the share of waking hours each project took, hours each month, and what got done">
+</picture>
+
+## Get started
+
+1. **Download** Time Sight from [Releases](https://github.com/MarcusVeres/time-sight/releases/latest).
+2. **Run the installer.** Windows may say it protected your PC, because the app isn't signed yet. Click **More info**,
+   then **Run anyway**.
+3. **Open Time Sight.** Choose **Demo** to look around, or **New** to start your own.
+
+### Or let an AI walk you through it
+
+Paste this into ChatGPT, Claude, Gemini or any AI assistant:
+
+```text
+Help me install Time Sight, a free, open-source planner for Windows:
+https://github.com/MarcusVeres/time-sight
+First read its README and its latest release, then tell me in two lines what it is
+and whether it looks trustworthy. Then walk me through installing it, one step at a
+time. After each step, ask me what I see before you go on.
 ```
 
-## Check
+## Private
 
-```sh
-npm test                              # the domain, cores' names, the privacy guard
-npm run check                         # Svelte + TypeScript
-cd src-tauri && cargo test --lib      # cores, export and import, backups
-```
+Nothing leaves your computer. There's no account and no cloud, and nothing is sent anywhere: not your plans, not
+your hours, not how you use the app.
 
-In a real window (Windows): `node tools/test-window.mjs <scratch folder>`, then `node tools/smoke.mjs <scratch folder>`.
+Your days are kept in your Documents folder. Before the first change of each day, Time Sight saves a backup copy. You
+can export everything as one file, to keep or to move to another computer.
 
-## Build the app
+## Free and open source
 
-`npm run tauri build` makes the app and an installer in the bundle folder it prints. It isn't signed, so the system asks
-once before opening it.
+Free for everyone, under the GNU AGPL v3 or later ([LICENSE](LICENSE)). You can use it, change it and share it. If you
+share a changed version, or run one for others online, it stays free and open in the same way.
 
-## Layout
+## Good to know
 
-```
-src/lib/domain/      the logic, pure TypeScript (no screen, no Tauri): chapters, cards, the map, stats, the demo
-brand.json           the name, in one place
-src/lib/db.ts        the one interface the domain queries through; tauri-db.ts is the app's, tests/node-db.ts the tests'
-src/lib/cores.ts     cores on this computer: open, make, remember; package.ts: a core in one file (.timesight)
-src/lib/components/  the title screen (title/), the calendar and all around it (plan/), importing and deleting a core, messages
-src/routes/          one folder per screen
-src-tauri/src/       the Rust shell: cores.rs, package.rs, database.rs
-tests/               Vitest
-tools/               the privacy guard, a test window and the smoke test
-```
-
-## Licence
-
-Time Sight is free software under the GNU Affero General Public License, version 3 or later
-([LICENSE](LICENSE)): use it, change it, share it; versions you share, or run for others over a network, stay
-open under the same licence.
+- Made on Windows. Mac and Linux builds aren't ready yet.
+- It's young, and still growing.
+- To build it yourself, or to help: [CONTRIBUTING.md](CONTRIBUTING.md).

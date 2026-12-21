@@ -86,7 +86,7 @@ await w.until(`document.documentElement.dataset.theme === "solar-dark"`, "a dark
 await look("title-dark");
 await w.js(`window.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowDown", bubbles: true, cancelable: true })); document.activeElement.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowDown", bubbles: true, cancelable: true })); 1`);
 check("the arrow keys walk the menu", (await w.js(`document.activeElement.querySelector("b")?.textContent`)) === "New");
-for (const [place, said] of [["Settings", "Saves in"], ["About", "Yours alone."], ["Load", "Nothing saved on this computer yet."]]) {
+for (const [place, said] of [["Settings", "Saves in"], ["About", "Nothing leaves your computer"], ["Load", "Nothing saved on this computer yet."]]) {
   await click(place);
   await shows(said);
   await look(`title-${place.toLowerCase()}`);

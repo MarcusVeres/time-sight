@@ -38,7 +38,7 @@ if (!next) fail(`"${part}" isn't a part of a version: patch, minor or major`);
 const setJson = (f, set) => { const j = JSON.parse(before[f]); set(j); writeFileSync(f, JSON.stringify(j, null, 2) + "\n"); };
 setJson("package.json", (j) => { j.version = next; });
 setJson("package-lock.json", (j) => { j.version = next; j.packages[""].version = next; });
-setJson("src-tauri/tauri.conf.json", (j) => { j.version = next; });
+setJson("src-tauri/tauri.conf.json", (j) => { if ("version" in j) j.version = next; }); // without one, it takes Cargo.toml's
 const putBack = () => files.forEach((f) => writeFileSync(f, before[f]));
 const cargo = before["src-tauri/Cargo.toml"].replace(/^version = "[^"]*"/m, `version = "${next}"`); // the first: [package]
 if (!cargo.includes(`version = "${next}"`)) { putBack(); fail("Couldn't find the version in src-tauri/Cargo.toml"); }

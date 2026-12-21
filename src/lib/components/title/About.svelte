@@ -14,11 +14,11 @@
   getVersion().then((v) => (version = v), () => {});
 </script>
 
-<p class="lead">See where your time goes, and decide where it goes next.</p>
-<p>Pencil in what you'd like to do. Tick off what you did. {NAME} shows you what your days were made of: no scores, no streaks,
-  no pressure.</p>
-<p><b>Yours alone.</b> Everything stays on this computer. Nothing is sent anywhere, and there's no account.</p>
-<p><b>Free, and open source.</b> For everyone, under the GNU AGPL, version 3 or later.</p>
+<p class="lead">See where your time goes.</p>
+<p>Plan your days, see your year, and see where your time went.</p>
+<p><b>Private.</b> Nothing leaves your computer: no account, no cloud, nothing sent anywhere.</p>
+<p><b>Free and open source,</b> for everyone, under the GNU AGPL v3 or later.</p>
+<p class="sign">Marcus</p>
 <h2>With thanks to</h2>
 {#each CREDITS as [name, by, text]}
   <details><summary>{name}<span>{by}</span></summary><pre>{text}</pre></details>
@@ -33,5 +33,7 @@
   summary{cursor:pointer; padding:calc(var(--t) * .25) 0; color:var(--ink)}
   summary span{margin-left:calc(var(--t) * .8); color:var(--faint)}
   pre{max-height:24vh; overflow:auto; margin:calc(var(--t) * .4) 0 calc(var(--t) * 1); padding:calc(var(--t) * 1); background:var(--surface); border:1px solid var(--line2); white-space:pre-wrap; font-size:calc(var(--t) * 1); line-height:1.45; color:var(--soft)}
+  .sign{margin-top:calc(var(--t) * 1.4); font-family:var(--hand); font-weight:600; font-size:calc(var(--t) * 1.7); color:var(--ink)}
+  .sign::before{content:"— "}
   .version{margin-top:calc(var(--t) * 2.2); color:var(--faint)}
 </style>

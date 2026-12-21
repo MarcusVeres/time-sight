@@ -1,7 +1,6 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
   "productName": "Time Sight",
-  "version": "0.2.0",
   "identifier": "io.github.marcusveres.timesight",
   "mainBinaryName": "time-sight",
   "build": {
