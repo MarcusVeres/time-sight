@@ -16,14 +16,14 @@
   import type { WeekStart } from "$lib/domain/settings";
   import type { Scope } from "$lib/domain/stats";
   import type { ColorBy } from "$lib/domain/types";
-  import type { Look } from "$lib/look";
+  import type { Look, ThemeName } from "$lib/look";
 
   export type View = "plan" | "lived" | "days" | "month";
   // Where, if not in the open chapter. Free Roam: the map of a year, all the years, a week outside the chapters. Or Stats.
   export type Roam = null | "year" | "years" | "week" | "stats";
-  let { roam, scope, onturn, year, onroam, onyear, onweek, onopenday, view, zoom, days, today, inView, look, chapters, chapter, pattern, onpattern, projects, history, onchapter, onrename, onstart, onremove, coreName, demo, weekStart, onweekstart, begins, colorBy, oncolorby, onview, onzoom, onstep, onjump, onlook, onplan, onexport, onswitch }: {
+  let { roam, scope, onturn, year, onroam, onyear, onweek, onopenday, view, zoom, days, today, inView, look, mine, chapters, chapter, pattern, onpattern, projects, history, onchapter, onrename, onstart, onremove, coreName, demo, weekStart, onweekstart, begins, colorBy, oncolorby, onview, onzoom, onstep, onjump, onlook, onplan, onexport, onswitch }: {
     roam: Roam; scope: Scope; onturn: (id: number) => void; year: number; onroam: (to: Roam) => void; onyear: (year: number) => void; onweek: (by: number) => void; onopenday: (day: string) => void; view: View; zoom: number; days: string[]; today: string; inView: [number, number];
-    look: Look; coreName: string; demo: boolean; weekStart: WeekStart; onweekstart: (w: WeekStart) => void; begins: number; chapters: Chapter[]; chapter: Chapter; pattern: Pattern; onpattern: (p: Pattern) => void; projects: Project[]; history: Block[]; onchapter: (id: number, end?: boolean) => void; onremove: () => void; onrename: (c: Chapter, name: string) => void;
+    look: Look; mine: ThemeName[]; coreName: string; demo: boolean; weekStart: WeekStart; onweekstart: (w: WeekStart) => void; begins: number; chapters: Chapter[]; chapter: Chapter; pattern: Pattern; onpattern: (p: Pattern) => void; projects: Project[]; history: Block[]; onchapter: (id: number, end?: boolean) => void; onremove: () => void; onrename: (c: Chapter, name: string) => void;
     onstart: (c: Plan & { name: string }, budgets: { projectId: number; hours: number }[]) => boolean; colorBy: ColorBy; oncolorby: (by: ColorBy) => void;
     onview: (v: View) => void; onzoom: (z: number) => void; onstep: (n: number) => void; onjump: (i: number) => void;
     onlook: (patch: Partial<Look>, said: string) => void; onplan: (c: Chapter) => boolean; onexport: () => void; onswitch: () => void;
@@ -125,7 +125,7 @@
     <button type="button" class="settings" aria-label="Settings" title="Settings" aria-expanded={open} onclick={() => (open = !open)}>
       <!-- Lucide's "settings" (icons-LICENSE.txt); not among lib/icons.ts, whose icons are for types -->
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" /><circle cx="12" cy="12" r="3" /></svg></button>
-    {#if open}<SettingsMenu {pattern} {onpattern} {look} plan={roam ? null : chapter} only={chapters.length < 2} onremove={() => { open = false; onremove(); }} {coreName} {demo} {weekStart} {onweekstart} {onlook} {onplan} onexport={() => { open = false; onexport(); }} onswitch={() => { open = false; onswitch(); }} />{/if}
+    {#if open}<SettingsMenu {pattern} {onpattern} {look} {mine} plan={roam ? null : chapter} only={chapters.length < 2} onremove={() => { open = false; onremove(); }} {coreName} {demo} {weekStart} {onweekstart} {onlook} {onplan} onexport={() => { open = false; onexport(); }} onswitch={() => { open = false; onswitch(); }} />{/if}
   </div>
 </div></div>
 

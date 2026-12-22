@@ -1,6 +1,8 @@
 // THE LOOK: how the screen is drawn, all of it in one setting ("look", in the core: the person's). A theme is a named
-// set of settings; changing any one setting makes the look "custom". The colours themselves live in app.css, one block
-// per palette; applyLook only names which ones the page uses.
+// set of settings. Changing one changes that theme, for this person: each theme remembers its changes ("themes", the
+// changed ones in full), picking it again brings them back, and resetting puts it back as it comes (Marcus, 2026-12-21:
+// "most users will pick one, and then adjust it", and he flips between them). The colours themselves live in app.css,
+// one block per palette; applyLook only names which ones the page uses.
 
 import type { Db } from "./db";
 import { getSetting, setSetting } from "./domain/settings";
@@ -11,7 +13,7 @@ export type Type = "sans" | "plex" | "atkinson" | "mixed" | "hand" | "marker";
 export type ThemeName = "marcus-dark" | "marcus-bright" | "pastel-paper" | "rose-evening" | "neon-night" | "universe";
 
 export interface Look {
-  theme: ThemeName | "custom";
+  theme: ThemeName;
   palette: Palette;
   pattern: Pattern;
   strength: number; // the pattern's opacity, in percent
@@ -41,10 +43,31 @@ export const THEMES: Record<ThemeName, Look> = {
 /** The palettes on a light page; the rest are dark (the theme list marks each with a sun or a moon). */
 export const LIGHT: Palette[] = ["crayola-light", "paper", "solar-light", "pastel"];
 
-/** The look after a change: a theme brings all its settings; anything else makes it custom. */
-export function changed(look: Look, patch: Partial<Look>): Look {
-  if (patch.theme && patch.theme !== "custom") return { ...THEMES[patch.theme] };
-  return { ...look, ...patch, theme: "custom" };
+/** The person's changed themes, each in full. */
+type Mine = Partial<Record<ThemeName, Look>>;
+const MINE = "themes";
+
+/** Whether a look differs from its theme as it comes. */
+export const isChanged = (look: Look): boolean => (Object.keys(THEMES[look.theme]) as (keyof Look)[]).some((k) => look[k] !== THEMES[look.theme][k]);
+
+/** The look after a change: a theme brings its settings (the person's version of it, if they changed it); anything
+ *  else changes the theme in use. */
+export function changed(look: Look, patch: Partial<Look>, mine: Mine = {}): Look {
+  if (patch.theme) return { ...(mine[patch.theme] ?? THEMES[patch.theme]) };
+  return { ...look, ...patch };
+}
+
+/** changed(), with the person's changed themes read from the core. */
+export const lookAfter = async (db: Db, look: Look, patch: Partial<Look>): Promise<Look> =>
+  changed(look, patch, patch.theme ? await getSetting<Mine>(db, MINE, {}) : {});
+
+/** The theme in use, as it comes. */
+export const resetLook = (look: Look): Look => ({ ...THEMES[look.theme] });
+
+/** The themes the person has changed, in THEMES' order. */
+export async function changedThemes(db: Db): Promise<ThemeName[]> {
+  const mine = await getSetting<Mine>(db, MINE, {});
+  return (Object.keys(THEMES) as ThemeName[]).filter((t) => mine[t]);
 }
 
 export function applyLook(look: Look, root: HTMLElement): void {
@@ -54,6 +77,20 @@ export function applyLook(look: Look, root: HTMLElement): void {
   root.style.setProperty("--hs", String(look.headings / 100));
 }
 
-export const getLook = async (db: Db): Promise<Look> => ({ ...THEMES["marcus-dark"], ...(await getSetting<Partial<Look>>(db, "look", {})) });
+/** The look in use. One saved before themes remembered their changes ("custom") is Code at Night, changed. */
+export async function getLook(db: Db): Promise<Look> {
+  const saved = await getSetting<Partial<Omit<Look, "theme">> & { theme?: string }>(db, "look", {});
+  const theme = saved.theme && saved.theme in THEMES ? (saved.theme as ThemeName) : "marcus-dark";
+  const look = { ...THEMES[theme], ...saved, theme };
+  if (saved.theme === "custom") await setLook(db, look); // remembered as Code at Night's changes, once
+  return look;
+}
 
-export const setLook = (db: Db, look: Look): Promise<void> => setSetting(db, "look", look);
+/** Saves the look in use, and remembers it as the person's version of its theme (or forgets that, if it's as it comes). */
+export async function setLook(db: Db, look: Look): Promise<void> {
+  const mine = await getSetting<Mine>(db, MINE, {});
+  if (isChanged(look)) mine[look.theme] = look;
+  else delete mine[look.theme];
+  await setSetting(db, "look", look);
+  await setSetting(db, MINE, mine);
+}

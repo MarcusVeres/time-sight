@@ -42,7 +42,7 @@
   import { inside, period, pickedOf, standOut, type Pick as Picked, type Scope } from "$lib/domain/stats";
   import { drawFirst, redrawFirst, setGuide } from "$lib/domain/guide";
   import { setSetting } from "$lib/domain/settings";
-  import { applyLook, changed, setLook, type Look } from "$lib/look";
+  import { applyLook, lookAfter, setLook, type Look } from "$lib/look";
   import { exportWithDialog } from "$lib/package";
   import { say, sayError } from "$lib/status.svelte";
   import { tauriDb } from "$lib/tauri-db";
@@ -172,7 +172,7 @@
     if (armed) return place(armed.option, day, start, end);
     selection = { day, start, end };
   }
-  const onlook = (patch: Partial<Look>, said: string) => save(() => setLook(tauriDb, changed(data.look, patch)), said);
+  const onlook = (patch: Partial<Look>, said: string) => save(async () => setLook(tauriDb, await lookAfter(tauriDb, data.look, patch)), said);
   // ---- chapters ----
   /** Leaves what's half made behind, and has the next calendar open at a day: the one asked for, or today if it's there,
    * else an end. */
@@ -332,7 +332,7 @@
 <div class="app paper" class:growing class:demoing={data.core?.demo} role="presentation" oncontextmenu={cancel}>
   <header class="top paper">
     <div class="hd"><h1>{stats ? "Stats" : roam ? "Free Roam" : "Budgets"}</h1></div>
-    <TopBar {roam} {scope} onturn={turnStats} {year} onroam={goRoam} onyear={(y) => { year = y; asked = null; }} onweek={(by) => goWeek(addDays(week, by * 7))} onopenday={goWeek} {view} {zoom} {days} {today} {inView} look={data.look} coreName={data.core?.name ?? ""} demo={!!data.core?.demo} weekStart={data.weekStart} begins={data.begins} onweekstart={(w) => save(() => setSetting(tauriDb, "weekStart", w), "Weeks begin " + (w === "auto" ? "like this computer's" : w === 1 ? "on Monday" : w === 0 ? "on Sunday" : "on Saturday"))} colorBy={data.colorBy} oncolorby={(by) => save(() => setColorBy(tauriDb, by), by === "event" ? "Colored by event" : data.projects.some((p) => p.typeId) ? "Colored by type" : "Colored by type: click a project's square to give it one")}
+    <TopBar {roam} {scope} onturn={turnStats} {year} onroam={goRoam} onyear={(y) => { year = y; asked = null; }} onweek={(by) => goWeek(addDays(week, by * 7))} onopenday={goWeek} {view} {zoom} {days} {today} {inView} look={data.look} mine={data.mine} coreName={data.core?.name ?? ""} demo={!!data.core?.demo} weekStart={data.weekStart} begins={data.begins} onweekstart={(w) => save(() => setSetting(tauriDb, "weekStart", w), "Weeks begin " + (w === "auto" ? "like this computer's" : w === 1 ? "on Monday" : w === 0 ? "on Sunday" : "on Saturday"))} colorBy={data.colorBy} oncolorby={(by) => save(() => setColorBy(tauriDb, by), by === "event" ? "Colored by event" : data.projects.some((p) => p.typeId) ? "Colored by type" : "Colored by type: click a project's square to give it one")}
       chapters={data.chapters} chapter={data.chapter} pattern={data.pattern} {onpattern} {projects} history={data.blocks} onchapter={goChapter} onrename={renameTo} onstart={startChapter} onremove={dropChapter}
       onview={(v) => { view = v; asked = null; if (map || stats) goRoam(null); }} onzoom={(z) => { zoom = z; say(`Zoom ${z}×`); }} onstep={(n) => calendar?.stepDays(n)} onjump={(i) => calendar?.jumpTo(i)}
       {onlook} {onplan} {onexport} {onswitch} />

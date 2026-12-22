@@ -9,7 +9,7 @@ import { getPattern, type Pattern } from "$lib/domain/patterns";
 import { getOrder, PROJECT_ORDERS, TIME_ORDERS, type Order } from "$lib/domain/project-order";
 import { listProjects, type Project } from "$lib/domain/projects";
 import { getColorBy, listTypes, startTypes, type ColorBy, type Type } from "$lib/domain/types";
-import { getLook, THEMES } from "$lib/look";
+import { changedThemes, getLook, THEMES, type ThemeName } from "$lib/look";
 import { getWeekStart, type WeekStart } from "$lib/domain/settings";
 import { computersFirstDay } from "$lib/window";
 import { tauriDb } from "$lib/tauri-db";
@@ -21,11 +21,11 @@ export async function load({ parent, depends }) {
   depends("app:plan"); // a write reloads only this (invalidate("app:plan")), not the layout that opens the core
   const { ready, core } = await parent();
   const today = isoDate(new Date());
-  if (!ready) return { today, guide: "none" as Guide, chapter: none(today), chapters: [] as Chapter[], projects: [] as Project[], blocks: [] as Block[], occasions: [] as Occasion[], pattern: { mode: "hand", length: "week" } as Pattern, weekStart: "auto" as WeekStart, begins: 1, look: THEMES["marcus-dark"], order: "added" as Order, timeOrder: "placed" as Order, types: [] as Type[], colorBy: "event" as ColorBy };
+  if (!ready) return { today, guide: "none" as Guide, chapter: none(today), chapters: [] as Chapter[], projects: [] as Project[], blocks: [] as Block[], occasions: [] as Occasion[], pattern: { mode: "hand", length: "week" } as Pattern, weekStart: "auto" as WeekStart, begins: 1, look: THEMES["marcus-dark"], mine: [] as ThemeName[], order: "added" as Order, timeOrder: "placed" as Order, types: [] as Type[], colorBy: "event" as ColorBy };
   await startTypes(tauriDb);
   const guide = await getGuide(tauriDb);
   if (guide !== "draw") await startChapters(tauriDb, today, core?.name);
   const chapters = await listChapters(tauriDb), chapter = chapters.length ? await getChapter(tauriDb, chapters) : none(today);
-  const [projects, blocks, look, order, timeOrder, types, colorBy, occasions, pattern, weekStart] = await Promise.all([listProjects(tauriDb), listBlocks(tauriDb), getLook(tauriDb), getOrder(tauriDb, PROJECT_ORDERS), getOrder(tauriDb, TIME_ORDERS), listTypes(tauriDb), getColorBy(tauriDb), listOccasions(tauriDb), getPattern(tauriDb), getWeekStart(tauriDb)]);
-  return { today, guide, chapter, chapters, projects, blocks, look, order, timeOrder, types, colorBy, occasions, pattern, weekStart, begins: weekStart === "auto" ? computersFirstDay() : weekStart };
+  const [projects, blocks, look, mine, order, timeOrder, types, colorBy, occasions, pattern, weekStart] = await Promise.all([listProjects(tauriDb), listBlocks(tauriDb), getLook(tauriDb), changedThemes(tauriDb), getOrder(tauriDb, PROJECT_ORDERS), getOrder(tauriDb, TIME_ORDERS), listTypes(tauriDb), getColorBy(tauriDb), listOccasions(tauriDb), getPattern(tauriDb), getWeekStart(tauriDb)]);
+  return { today, guide, chapter, chapters, projects, blocks, look, mine, order, timeOrder, types, colorBy, occasions, pattern, weekStart, begins: weekStart === "auto" ? computersFirstDay() : weekStart };
 }
