@@ -16,7 +16,8 @@
     "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
     "tauri": "tauri",
     "test": "vitest run",
-    "release": "node tools/release.mjs"
+    "release": "node tools/release.mjs",
+    "update-app": "node tools/update-app.mjs"
   },
   "dependencies": {
     "@fontsource/atkinson-hyperlegible": "^5.3.1",

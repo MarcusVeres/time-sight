@@ -52,6 +52,9 @@ Six themes to start from. Change the colors, fonts, patterns and sizes as you li
    click **Open Anyway**. The release page says which file is for your computer.
 3. **Open Time Sight.** Choose **Demo** to look around, or **New** to start your own.
 
+**To update,** download the newest installer from [Releases](https://github.com/MarcusVeres/time-sight/releases/latest) and run
+it. It installs over the old version, and your data stays where it is.
+
 ### Or let an AI walk you through it
 
 Paste this into ChatGPT, Claude, Gemini or any AI assistant:

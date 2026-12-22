@@ -42,7 +42,8 @@ names in tests and examples.
 Raise the version in `package.json`, `package-lock.json`, `src-tauri/Cargo.toml` and `src-tauri/Cargo.lock`, commit, then
 push a tag: `git tag v0.4.1 && git push origin v0.4.1`. GitHub builds the installers for Windows, macOS and Linux into one **draft**
 release (`.github/workflows/release.yml`); it goes out when the draft is published. On your own computer,
-`npm run release` builds and installs it in one step.
+`npm run release` builds and installs it in one step, and `npm run update-app` installs the newest installer in your
+Downloads over the installed copy (`-- --dry` only says which one).
 
 ## Layout
 
