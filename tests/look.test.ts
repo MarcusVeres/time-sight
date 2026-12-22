@@ -5,8 +5,8 @@ import { coreDb } from "./node-db";
 describe("the look", () => {
   it("opens in Code at Night (marcus-dark)", async () => {
     expect(await getLook(await coreDb())).toEqual(THEMES["marcus-dark"]);
-    expect(THEMES["marcus-dark"]).toMatchObject({ palette: "solar-dark", pattern: "grid", strength: 2, type: "sans", cards: "hours", shadows: false, tint: false, text: 100, headings: 100 });
-    expect(THEMES["marcus-bright"]).toMatchObject({ palette: "crayola-light", strength: 1, type: "marker" });
+    expect(THEMES["marcus-dark"]).toMatchObject({ palette: "solar-dark", pattern: "grid", strength: 2, type: "sans", cards: "hours", shadows: false, tint: false, text: 80, headings: 110 });
+    expect(THEMES["marcus-bright"]).toMatchObject({ palette: "crayola-light", strength: 1, type: "marker", text: 70, headings: 115 });
   });
 
   it("any change makes the look custom", () => {

@@ -181,7 +181,7 @@ await look("settings");
 await pick("Theme", "marcus-bright");
 await w.until(`document.documentElement.dataset.theme === "crayola-light"`, "Whiteboard");
 await shows("Theme: Whiteboard");
-check("Whiteboard writes in a marker hand, smaller", await w.js(`getComputedStyle(document.body).fontFamily.includes("Shantell Sans") && document.documentElement.style.getPropertyValue("--fs") === "0.8"`));
+check("Whiteboard writes in a marker hand, smaller", await w.js(`getComputedStyle(document.body).fontFamily.includes("Shantell Sans") && document.documentElement.style.getPropertyValue("--fs") === "0.7"`));
 await look("plan-bright");
 await w.js(`location.reload(); 1`);
 await sleep(500);

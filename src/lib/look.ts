@@ -23,18 +23,19 @@ export interface Look {
   headings: number; // headings, tiles' numbers and titles, in percent
 }
 
-const dark: Look = { theme: "marcus-dark", palette: "solar-dark", pattern: "grid", strength: 2, type: "sans", cards: "hours", shadows: false, tint: false, text: 100, headings: 100 };
+const dark: Look = { theme: "marcus-dark", palette: "solar-dark", pattern: "grid", strength: 2, type: "sans", cards: "hours", shadows: false, tint: false, text: 80, headings: 110 };
 
 export const THEMES: Record<ThemeName, Look> = {
   "marcus-dark": dark,
   // Shown as Code at Night, Whiteboard, Pastel Journal, Dark Chocolate, Neon Night and Universe (SettingsMenu): the ids
   // stay, so a saved look keeps working.
-  // Whiteboard: the marker hand at Marcus's sizes ("the marker font looks GORGEOUS with smaller font sizes", 2026-12-21).
-  "marcus-bright": { ...dark, theme: "marcus-bright", palette: "crayola-light", strength: 1, type: "marker", text: 80, headings: 90 },
-  "pastel-paper": { ...dark, theme: "pastel-paper", palette: "pastel", pattern: "dots", strength: 5, type: "hand" },
-  "rose-evening": { ...dark, theme: "rose-evening", palette: "rose", pattern: "dots", strength: 4, type: "mixed" },
-  "neon-night": { ...dark, theme: "neon-night", palette: "neon", pattern: "grid", strength: 3, type: "plex" },
-  universe: { ...dark, theme: "universe", palette: "universe", pattern: "dots", strength: 6, type: "plex" },
+  // The sizes are Marcus's, set by eye for each theme's font (2026-12-21): "the marker font looks GORGEOUS with smaller
+  // font sizes". The zoom in the top bar sizes everything, whatever the theme.
+  "marcus-bright": { ...dark, theme: "marcus-bright", palette: "crayola-light", strength: 1, type: "marker", text: 70, headings: 115 },
+  "pastel-paper": { ...dark, theme: "pastel-paper", palette: "pastel", pattern: "dots", strength: 5, type: "hand", text: 80, headings: 110 },
+  "rose-evening": { ...dark, theme: "rose-evening", palette: "rose", pattern: "dots", strength: 4, type: "mixed", text: 85, headings: 135 },
+  "neon-night": { ...dark, theme: "neon-night", palette: "neon", pattern: "grid", strength: 3, type: "plex", text: 75, headings: 100 },
+  universe: { ...dark, theme: "universe", palette: "universe", pattern: "dots", strength: 6, type: "plex", text: 70, headings: 115 },
 };
 
 /** The palettes on a light page; the rest are dark (the theme list marks each with a sun or a moon). */
