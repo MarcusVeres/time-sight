@@ -2,10 +2,10 @@
 // kept when a core is deleted. Rust packs and unpacks (src-tauri/src/package.rs).
 
 import { invoke } from "@tauri-apps/api/core";
-import { documentDir, join } from "@tauri-apps/api/path";
+import { join } from "@tauri-apps/api/path";
 import { open as openDialog, save as saveDialog } from "@tauri-apps/plugin-dialog";
 import { FILE, FILE_TYPES, NAME } from "./brand";
-import { folderName, forgetRecent, openCore, type Core, type CoreRef } from "./cores";
+import { documents, folderName, forgetRecent, openCore, type Core, type CoreRef } from "./cores";
 
 export const EXTENSION = FILE;
 
@@ -37,7 +37,7 @@ const openFilters = () => (/Mac OS X|Macintosh/.test(navigator.userAgent) ? unde
 
 /** Asks where (Documents, by default), then exports the open core there. Returns the file's path; null: cancelled. */
 export async function exportWithDialog(core: Core): Promise<string | null> {
-  const target = await saveDialog({ title: `Export ${core.name}`, defaultPath: await join(await documentDir(), exportName(core.name)), filters: FILTERS });
+  const target = await saveDialog({ title: `Export ${core.name}`, defaultPath: await join(await documents(), exportName(core.name)), filters: FILTERS });
   if (target) await invoke<Manifest>("export_core", { target });
   return target;
 }

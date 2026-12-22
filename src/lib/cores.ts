@@ -6,7 +6,7 @@
 
 import { invoke } from "@tauri-apps/api/core";
 import { FILE, NAME } from "./brand";
-import { documentDir, join } from "@tauri-apps/api/path";
+import { documentDir, homeDir, join } from "@tauri-apps/api/path";
 import { fillDemo } from "./domain/demo";
 import { migrate } from "./domain/schema";
 import { tauriDb } from "./tauri-db";
@@ -120,9 +120,12 @@ export function listCores(vault: string): Promise<CoreRef[]> {
   return invoke<CoreRef[]>("list_cores", { vault });
 }
 
+/** The person's Documents folder; their home folder where there's none (some Linux desktops don't name one). */
+export const documents = (): Promise<string> => documentDir().catch(() => homeDir());
+
 /** Where cores live: the folder picked, else Documents/<the app's name>. */
 export async function vaultFolder(): Promise<string> {
-  return localStorage.getItem(VAULT) ?? (await join(await documentDir(), NAME));
+  return localStorage.getItem(VAULT) ?? (await join(await documents(), NAME));
 }
 
 export function setVaultFolder(path: string) {

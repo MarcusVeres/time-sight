@@ -1,6 +1,8 @@
-# RELEASE: a tag like v0.3.0 builds the Windows installer, after the tests, and puts it in a DRAFT release. Nothing goes
-# out until the draft is published by hand. The version comes from src-tauri/Cargo.toml (keep the tag the same).
-# A value holding ": " must be quoted, or GitHub rejects the whole file.
+# RELEASE: a tag like v0.4.1 runs the tests, makes one DRAFT release, and builds the installers into it: Windows (.exe),
+# macOS (.dmg, for Apple silicon and Intel alike) and Linux (.deb, .rpm and .AppImage). Nothing goes out until the draft
+# is published by hand. The version comes from package.json and src-tauri/Cargo.toml (keep the tag the same).
+# The draft is made once, before the builds, so three builds at once can't make three drafts. Its text:
+# .github/release-notes.md. A value holding ": " must be quoted, or GitHub rejects the whole file.
 
 name: Release
 
@@ -13,33 +15,77 @@ permissions:
   contents: write
 
 jobs:
-  windows:
-    name: Windows installer
-    runs-on: windows-latest
-    timeout-minutes: 45
+  test:
+    name: Tests
+    runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: npm
+      - run: npm ci
+      - run: npm test
+
+  draft:
+    name: Draft release
+    needs: test
+    runs-on: ubuntu-22.04
+    outputs:
+      id: ${{ steps.draft.outputs.result }}
+    steps:
+      - uses: actions/checkout@v5
+      - id: draft
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const version = require("./package.json").version;
+            const { data } = await github.rest.repos.createRelease({
+              owner: context.repo.owner, repo: context.repo.repo, tag_name: `v${version}`, name: `Time Sight v${version}`,
+              draft: true, prerelease: false, body: require("fs").readFileSync(".github/release-notes.md", "utf8"),
+            });
+            return data.id;
+
+  build:
+    name: ${{ matrix.name }}
+    needs: draft
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Windows
+            os: windows-latest
+            args: --bundles nsis
+          - name: macOS
+            os: macos-latest
+            args: --target universal-apple-darwin --bundles dmg
+            rust-targets: aarch64-apple-darwin,x86_64-apple-darwin
+          - name: Linux
+            os: ubuntu-22.04
+            args: --bundles deb,rpm,appimage
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - name: What Tauri needs on Linux
+        if: matrix.name == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
       - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.rust-targets }}
       - uses: Swatinem/rust-cache@v2
         with:
           workspaces: src-tauri
       - run: npm ci
-      - run: npm test
       - uses: tauri-apps/tauri-action@v0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
-          tagName: v__VERSION__
-          releaseName: "Time Sight v__VERSION__"
-          releaseDraft: true
-          prerelease: false
-          args: --bundles nsis
-          releaseBody: |
-            Download **Time Sight_*_x64-setup.exe** below and run it.
-
-            Windows may say it protected your PC, because the app isn't signed yet: click **More info**, then **Run anyway**.
-            Then open Time Sight and choose **Demo** to look around, or **New** to start your own.
+          releaseId: ${{ needs.draft.outputs.id }}
+          args: ${{ matrix.args }}

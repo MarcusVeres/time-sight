@@ -9,7 +9,7 @@
 
 <p align="center"><b>See where your time goes.</b><br>Free. Open source. Private.</p>
 
-<p align="center"><a href="https://github.com/MarcusVeres/time-sight/releases/latest"><b>Download for Windows</b></a></p>
+<p align="center"><a href="https://github.com/MarcusVeres/time-sight/releases/latest"><b>Download</b></a> for Windows, Mac and Linux</p>
 
 ## Plan your days
 
@@ -47,8 +47,9 @@ Six themes to start from. Change the colors, fonts, patterns and sizes as you li
 ## Get started
 
 1. **Download** Time Sight from [Releases](https://github.com/MarcusVeres/time-sight/releases/latest).
-2. **Run the installer.** Windows may say it protected your PC, because the app isn't signed yet. Click **More info**,
-   then **Run anyway**.
+2. **Install it.** The app isn't signed yet, so your computer may warn you the first time.
+   On Windows, click **More info**, then **Run anyway**. On a Mac, go to **System Settings → Privacy & Security** and
+   click **Open Anyway**. The release page says which file is for your computer.
 3. **Open Time Sight.** Choose **Demo** to look around, or **New** to start your own.
 
 ### Or let an AI walk you through it
@@ -56,7 +57,7 @@ Six themes to start from. Change the colors, fonts, patterns and sizes as you li
 Paste this into ChatGPT, Claude, Gemini or any AI assistant:
 
 ```text
-Help me install Time Sight, a free, open-source planner for Windows:
+Help me install Time Sight, a free, open-source planner, on my computer:
 https://github.com/MarcusVeres/time-sight
 First read its README and its latest release, then tell me in two lines what it is
 and whether it looks trustworthy. Then walk me through installing it, one step at a
@@ -79,6 +80,6 @@ share a changed version, or run one for others online, it stays free and open in
 
 ## Good to know
 
-- Made on Windows. Mac and Linux builds aren't ready yet.
+- Made on Windows. The Mac and Linux versions are new: if something looks wrong there, please open an issue.
 - It's young, and still growing.
 - To build it yourself, or to help: [CONTRIBUTING.md](CONTRIBUTING.md).
