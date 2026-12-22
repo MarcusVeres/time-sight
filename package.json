@@ -1,6 +1,6 @@
 {
   "name": "time-sight",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Time Sight: see where your time goes. A calm, offline planner.",
   "private": true,
   "license": "AGPL-3.0-or-later",
