@@ -5,6 +5,8 @@
 
 import { check, type Update } from "@tauri-apps/plugin-updater";
 import { relaunch } from "@tauri-apps/plugin-process";
+import { getVersion } from "@tauri-apps/api/app";
+import { FILE, NAME } from "./brand";
 
 export type { Update };
 
@@ -19,4 +21,14 @@ export async function installUpdate(update: Update, progress: (done: number | nu
     else if (e.event === "Progress") { got += e.data.chunkLength; progress(total ? got / total : null); }
   });
   await relaunch();
+}
+
+/** "Updated to <name> <version>" when this computer last ran another version (null on a first run, and when it's the
+ *  same): every change says it happened, an update too. Remembered on this computer, not in a core. Versions before
+ *  0.5.1 didn't note theirs: the app's other notes here (where cores live, the recent ones) tell it ran before. */
+export async function updatedTo(): Promise<string | null> {
+  const key = `${FILE}.version`, was = localStorage.getItem(key), now = await getVersion();
+  const ranBefore = was !== null || Array.from({ length: localStorage.length }, (_, i) => localStorage.key(i)).some((k) => !!k?.startsWith(`${FILE}.`) && k !== key);
+  localStorage.setItem(key, now);
+  return ranBefore && was !== now ? `Updated to ${NAME} ${now}` : null;
 }

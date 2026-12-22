@@ -7,6 +7,8 @@
   import Messages from "$lib/components/Messages.svelte";
   import TitleScreen from "$lib/components/title/TitleScreen.svelte";
   import { sayError } from "$lib/status.svelte";
+  import { say } from "$lib/messages.svelte";
+  import { updatedTo } from "$lib/updates";
   import { isFull, setFull } from "$lib/window";
   import { onMount } from "svelte";
 
@@ -15,7 +17,11 @@
   // A core opened or closed: every page loads again, from the home page (the address may point into the other core).
   const restart = () => goto("/", { invalidateAll: true });
 
-  onMount(() => { if (!data.outside && isFull()) setFull(true).catch(() => {}); });
+  onMount(() => {
+    if (data.outside) return;
+    if (isFull()) setFull(true).catch(() => {});
+    updatedTo().then((said) => said && say(said), () => {});
+  });
   const full = () => setFull(!isFull()).catch((e) => sayError(String(e)));
 </script>
 

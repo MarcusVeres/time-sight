@@ -1,6 +1,6 @@
 [package]
 name = "time-sight"
-version = "0.5.0"
+version = "0.5.1"
 description = "Time Sight: see where your time goes. A calm, offline planner."
 license = "AGPL-3.0-or-later"
 authors = ["Time Sight contributors"]
