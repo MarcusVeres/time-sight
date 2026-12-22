@@ -114,7 +114,7 @@
   .middle{align-self:start; width:min(calc(var(--t) * 46), calc(100vw - 48px)); padding:min(calc(var(--t) * 17), 20vh) 0 calc(var(--t) * 2)}
   header{display:flex; align-items:center; gap:calc(var(--t) * 2.2); margin-bottom:calc(var(--t) * 4)}
   header img{width:calc(var(--t) * 9.5); height:calc(var(--t) * 9.5)}
-  h1{margin:0; font-family:var(--hand); font-weight:600; font-size:calc(var(--t) * 5.4); line-height:1.05; letter-spacing:-.02em; color:var(--ink)}
+  h1{margin:0; font-family:var(--title, var(--hand)); font-weight:600; font-size:calc(var(--t) * 5.4); line-height:1.05; letter-spacing:-.02em; color:var(--ink)}
   header p{margin:calc(var(--t) * .5) 0 0; font-family:var(--hand); font-size:calc(var(--t) * 1.7); color:var(--soft)}
   nav{display:flex; flex-direction:column; align-items:stretch; padding-left:calc(var(--t) * 11.7)}
   nav button{display:grid; grid-template-columns:calc(var(--t) * 11.5) minmax(0,1fr); align-items:baseline; border:0; border-left:3px solid transparent; background:none; margin-left:calc(var(--t) * -1.2); padding:calc(var(--t) * .55) calc(var(--t) * 1.2); cursor:pointer; text-align:left}

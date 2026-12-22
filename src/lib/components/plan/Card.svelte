@@ -63,7 +63,7 @@
   .tick{position:absolute; right:3px; top:4px; width:13px; height:13px; line-height:11px; text-align:center; font-size:11px; color:var(--c); cursor:pointer; border:1.5px solid transparent}
   .card:not(.done) .tick{border-color:color-mix(in srgb, var(--c) 45%, transparent); color:transparent}
   .card.done .tick{top:7px}
-  .dur{position:absolute; left:0; right:0; top:50%; transform:translateY(-30%); text-align:center; font-family:var(--hand); font-size:calc(var(--u) * 2 * var(--fs)); font-weight:600; color:color-mix(in srgb, var(--c) 75%, transparent); pointer-events:none}
+  .dur{position:absolute; left:0; right:0; top:50%; transform:translateY(-30%); text-align:center; font-family:var(--hand); font-size:calc(var(--u) * 2 * var(--fs)); font-weight:600; color:color-mix(in srgb, var(--c) var(--num, 75%), var(--num-on, transparent)); pointer-events:none}
   .short .dur{display:none}
   /* small numbers lean towards the ink, to be read on any colour */
   .small .dur,:global(.slim) .dur{color:color-mix(in srgb, var(--c) 45%, var(--ink))}

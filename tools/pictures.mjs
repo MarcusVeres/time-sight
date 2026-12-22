@@ -1,8 +1,8 @@
 // PICTURES FOR THE README, made from the demo only (a made-up life), in both looks, so they can be made again after any
 // change. Writes docs/screenshots/: plan, roam and stats, and the opening clip (a first chapter drawn, then a week),
-// each as -dark and -light (.webp). Needs ffmpeg with libwebp.
+// each as -dark and -light (.webp); and themes.webp, the same week in three themes side by side. Needs ffmpeg with libwebp.
 //   1. node tools/test-window.mjs <scratch folder>      (leave it running)
-//   2. node tools/pictures.mjs <scratch folder>
+//   2. node tools/pictures.mjs <scratch folder>          (ONLY=themes: the themes picture alone; THEMES=a,b,...: which, in threes)
 // It makes a core called Robin in <scratch>/vault-pictures for the clip, and deletes it again.
 import { execFileSync } from "node:child_process";
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -50,7 +50,8 @@ async function title(shade) {
   await w.until(`!!document.querySelector("nav")`, "the title screen");
 }
 
-for (const shade of ["dark", "light"]) {
+// ONLY=themes makes the themes picture alone.
+for (const shade of process.env.ONLY === "themes" ? [] : ["dark", "light"]) {
   rmSync(vault, { recursive: true, force: true });
   rmSync(frames, { recursive: true, force: true });
   mkdirSync(frames, { recursive: true });
@@ -101,6 +102,28 @@ for (const shade of ["dark", "light"]) {
     "-map", "[v]", "-loop", "0", "-c:v", "libwebp_anim", "-quality", "72", "-compression_level", "6", join(out, `start-${shade}.webp`));
   console.log(`${shade}: done`);
 }
+// The six themes, three by two in the app's order: the same week of the demo, the calendar's part of the screen in each.
+// The gaps are transparent, so the picture sits well on GitHub's light and dark pages.
+const THEMES = (process.env.THEMES ?? "marcus-dark,rose-evening,neon-night,pastel-paper,universe,marcus-bright").split(",");
+await title("light");
+await size(2);
+await click("Demo");
+await w.until(`document.querySelectorAll(".card").length > 8`, "the demo");
+await quiet();
+for (const theme of THEMES) {
+  await click("Settings");
+  await w.js(`(() => { const s = document.querySelector('select[aria-label="Theme"]'); s.value = ${JSON.stringify(theme)}; s.dispatchEvent(new Event("change", { bubbles: true })); })()`);
+  await click("Settings");
+  await sleep(900);
+  await shot(join(scratch, `theme-${theme}.png`));
+}
+const GAP = 40, COLS = 3, rows = Math.ceil(THEMES.length / COLS);
+const panel = (i) => `[${i}]crop=iw*0.6:ih:0:0,scale=900:-2:flags=lanczos,format=rgba` +
+  (i % COLS < COLS - 1 ? `,pad=iw+${GAP}:ih:0:0:color=0x00000000` : "") + (Math.floor(i / COLS) < rows - 1 ? `,pad=iw:ih+${GAP}:0:0:color=0x00000000` : "") + `[p${i}]`;
+const row = (r) => `${THEMES.slice(r * COLS, r * COLS + COLS).map((_, j) => `[p${r * COLS + j}]`).join("")}hstack=inputs=${COLS}[r${r}]`;
+ffmpeg(...THEMES.flatMap((t) => ["-i", join(scratch, `theme-${t}.png`)]), "-filter_complex",
+  [...THEMES.map((_, i) => panel(i)), ...Array.from({ length: rows }, (_, r) => row(r)), `${Array.from({ length: rows }, (_, r) => `[r${r}]`).join("")}vstack=inputs=${rows}[v]`].join(";"),
+  "-map", "[v]", "-c:v", "libwebp", "-pix_fmt", "yuva420p", "-quality", "86", join(out, "themes.webp"));
 rmSync(vault, { recursive: true, force: true });
 await w.send("Emulation.clearDeviceMetricsOverride");
 console.log(`Pictures in ${out}`);

@@ -1,5 +1,5 @@
-// PROJECTS: what time is budgeted to. Each has a name (unique in any case) and one of nine colours (given in turn, or
-// picked: each palette has its own nine, --c1 to --c9). Names are trimmed; a name already taken is refused, plainly,
+// PROJECTS: what time is budgeted to. Each has a name (unique in any case) and one of thirty colours (given in turn, or
+// picked: --c1 to --c30, app.css; each palette names the first ten). Names are trimmed; a name already taken is refused, plainly,
 // rather than made twice (renaming: rename.ts). BUDGETS belong to a chapter: here, always the open one (chapters.ts).
 // `here`: the chapter gives it a budget, even 0. Stepped down to 0 / 0 (no budget, nothing placed in the chapter's days)
 // it leaves the chapter; if it's in no other chapter and holds no card anywhere, it's gone. Either way it's handed
@@ -43,7 +43,7 @@ export function cleanName(projects: Project[], name: string, except?: number): s
 /** A new project, budgeted in the open chapter; with no budget (null), in none. */
 export async function addProject(db: Db, name: string, budget: number | null): Promise<Project> {
   const projects = await listProjects(db);
-  const clean = cleanName(projects, name), color = (projects.length % 9) + 1, hours = Math.max(0, budget ?? 0);
+  const clean = cleanName(projects, name), color = (projects.length % 30) + 1, hours = Math.max(0, budget ?? 0);
   const [done] = await db.write([
     { sql: "INSERT INTO projects (name, color) VALUES (?, ?)", params: [clean, color] },
     ...(budget === null ? [] : [{ sql: `INSERT INTO budgets (chapter_id, project_id, hours) VALUES (${OPEN}, last_insert_rowid(), ?)`, params: [hours] }]),
@@ -96,7 +96,7 @@ export async function restoreProject(db: Db, r: Removed, hours: number): Promise
 }
 
 export async function setColor(db: Db, id: number, color: number): Promise<void> {
-  if (!Number.isInteger(color) || color < 1 || color > 9) throw new Error("A color is 1 to 9");
+  if (!Number.isInteger(color) || color < 1 || color > 30) throw new Error("A color is 1 to 30");
   await db.write([{ sql: "UPDATE projects SET color = ? WHERE id = ?", params: [color, id] }]);
 }
 

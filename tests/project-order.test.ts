@@ -42,12 +42,12 @@ describe("the order of the projects list", () => {
 });
 
 describe("a project's colour", () => {
-  it("is one of the nine, and only that project's changes", async () => {
+  it("is one of the thirty, and only that project's changes", async () => {
     const db = await coreDb();
     const a = await addProject(db, "Garden", 1);
     await addProject(db, "Piano", 1);
-    await setColor(db, a.id, 7);
-    expect((await listProjects(db)).map((p) => p.color)).toEqual([7, 2]);
-    for (const wrong of [0, 10, 2.5]) await expect(setColor(db, a.id, wrong)).rejects.toThrow("A color is 1 to 9");
+    await setColor(db, a.id, 27);
+    expect((await listProjects(db)).map((p) => p.color)).toEqual([27, 2]);
+    for (const wrong of [0, 31, 2.5]) await expect(setColor(db, a.id, wrong)).rejects.toThrow("A color is 1 to 30");
   });
 });

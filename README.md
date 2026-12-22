@@ -38,6 +38,12 @@ Your hours by month, by project and by chapter.
   <img src="docs/screenshots/stats-light.webp" alt="Stats: the share of waking hours each project took, hours each month, and what got done">
 </picture>
 
+## Make it your own
+
+Six themes to start from. Change the colors, fonts, patterns and sizes as you like.
+
+<img src="docs/screenshots/themes.webp" alt="The same week in six themes: Code at Night, Dark Chocolate, Neon Night, Pastel Journal, Universe and Whiteboard">
+
 ## Get started
 
 1. **Download** Time Sight from [Releases](https://github.com/MarcusVeres/time-sight/releases/latest).

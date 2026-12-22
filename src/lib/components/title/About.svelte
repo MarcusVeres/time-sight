@@ -5,11 +5,14 @@
   import atkinson from "@fontsource/atkinson-hyperlegible/LICENSE?raw";
   import plex from "@fontsource/ibm-plex-sans/LICENSE?raw";
   import klee from "@fontsource/klee-one/LICENSE?raw";
+  import shantell from "@fontsource/shantell-sans/LICENSE?raw";
+  import lobster from "@fontsource/lobster-two/LICENSE?raw";
   import { getVersion } from "@tauri-apps/api/app";
   import lucide from "$lib/icons-LICENSE.txt?raw";
 
   const CREDITS: [string, string, string][] = [
-    ["Klee One", "by The Klee Project Authors", klee], ["IBM Plex Sans", "by IBM", plex], ["Atkinson Hyperlegible", "by the Braille Institute", atkinson], ["Lucide", "the icons", lucide]];
+    ["Klee One", "by The Klee Project Authors", klee], ["IBM Plex Sans", "by IBM", plex], ["Atkinson Hyperlegible", "by the Braille Institute", atkinson],
+    ["Shantell Sans", "by The Shantell Sans Project Authors", shantell], ["Lobster Two", "by Pablo Impallari", lobster], ["Lucide", "the icons", lucide]];
   let version = $state("");
   getVersion().then((v) => (version = v), () => {});
 </script>

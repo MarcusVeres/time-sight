@@ -54,7 +54,7 @@
   :global(.dh.today) .tile{background:color-mix(in srgb, var(--ink) 3.8%, var(--tile))}
   /* on a highlighted tile the faint grey would drop under 4.5:1: the stronger grey there */
   :global(.dh.today) .wd,:global(.dh.today) .h,:global(.dh.hot) .wd,:global(.dh.hot) .h,.full .wd,.full .h{color:var(--soft)}
-  .full .wd,.full .h{color:var(--text)}
+  .full .wd,.full .h{color:var(--ink)}
   :global(.dh.hot) .tile{background:color-mix(in srgb, var(--ink) 4.5%, var(--tile))}
   :global(.dh.today.hot) .tile{background:color-mix(in srgb, var(--ink) 8%, var(--tile))}
   :global(.dh.hot) .tile.full{background:color-mix(in srgb, var(--c) 38%, var(--bg))}

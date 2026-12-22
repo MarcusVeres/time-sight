@@ -34,12 +34,13 @@ describe("types", () => {
   it("can be added, changed, and refuse an empty or taken name", async () => {
     const { db } = await started();
     const t = await addType(db, " Music ", "music");
-    expect(t).toMatchObject({ name: "Music", color: 1, icon: "music" });
+    expect(t).toMatchObject({ name: "Music", color: 10, icon: "music" });
     await saveType(db, { ...t, name: "Practice", color: 5 });
     expect((await listTypes(db)).at(-1)).toEqual({ id: t.id, name: "Practice", color: 5, icon: "music" });
     await expect(addType(db, "games")).rejects.toThrow("A type called Games already exists");
     await expect(saveType(db, { ...t, name: " " })).rejects.toThrow("A type needs a name");
-    await expect(saveType(db, { ...t, color: 12 })).rejects.toThrow("A color is 1 to 9");
+    await saveType(db, { ...t, name: "Practice", color: 30 });
+    await expect(saveType(db, { ...t, color: 31 })).rejects.toThrow("A color is 1 to 30");
   });
 
   it("removing one leaves its projects without a type; Undo puts both back", async () => {

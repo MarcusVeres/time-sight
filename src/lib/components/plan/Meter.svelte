@@ -17,7 +17,8 @@
 </div>
 
 <style>
-  .meter{position:relative; height:calc(var(--u) * 4); background:var(--tile); margin-bottom:calc(var(--u) * 2); display:flex; align-items:center; justify-content:space-between; padding:0 var(--u); overflow:hidden; cursor:default}
+  .meter{position:relative; height:calc(var(--u) * 4); background:var(--tile); margin-bottom:calc(var(--u) * 2); display:flex; align-items:center; justify-content:space-between; gap:var(--u); padding:0 var(--u); overflow:hidden; cursor:default}
+  span:first-of-type{min-width:0; overflow:hidden; text-overflow:ellipsis} /* a wide font shortens the words, never the number */
   .fill{position:absolute; left:0; top:0; bottom:0; background:color-mix(in srgb, var(--ink) 11%, var(--tile))}
   span{position:relative; font-size:calc(var(--u) * 1.1 * var(--fs)); color:var(--soft); white-space:nowrap}
   b{color:var(--ink); font-size:calc(var(--u) * 1.35 * var(--fs)); font-weight:600}

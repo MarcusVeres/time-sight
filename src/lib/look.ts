@@ -5,10 +5,10 @@
 import type { Db } from "./db";
 import { getSetting, setSetting } from "./domain/settings";
 
-export type Palette = "solar-dark" | "night" | "crayola-dark" | "crayola-light" | "paper" | "solar-light";
+export type Palette = "solar-dark" | "night" | "crayola-dark" | "crayola-light" | "paper" | "solar-light" | "pastel" | "rose" | "neon" | "universe";
 export type Pattern = "grid" | "hours" | "dots" | "ruled" | "none";
-export type Type = "sans" | "plex" | "atkinson" | "mixed" | "hand";
-export type ThemeName = "marcus-dark" | "marcus-bright";
+export type Type = "sans" | "plex" | "atkinson" | "mixed" | "hand" | "marker";
+export type ThemeName = "marcus-dark" | "marcus-bright" | "pastel-paper" | "rose-evening" | "neon-night" | "universe";
 
 export interface Look {
   theme: ThemeName | "custom";
@@ -27,8 +27,18 @@ const dark: Look = { theme: "marcus-dark", palette: "solar-dark", pattern: "grid
 
 export const THEMES: Record<ThemeName, Look> = {
   "marcus-dark": dark,
-  "marcus-bright": { ...dark, theme: "marcus-bright", palette: "crayola-light", strength: 1, type: "hand" },
+  // Shown as Code at Night, Whiteboard, Pastel Journal, Dark Chocolate, Neon Night and Universe (SettingsMenu): the ids
+  // stay, so a saved look keeps working.
+  // Whiteboard: the marker hand at Marcus's sizes ("the marker font looks GORGEOUS with smaller font sizes", 2026-12-21).
+  "marcus-bright": { ...dark, theme: "marcus-bright", palette: "crayola-light", strength: 1, type: "marker", text: 80, headings: 90 },
+  "pastel-paper": { ...dark, theme: "pastel-paper", palette: "pastel", pattern: "dots", strength: 5, type: "hand" },
+  "rose-evening": { ...dark, theme: "rose-evening", palette: "rose", pattern: "dots", strength: 4, type: "mixed" },
+  "neon-night": { ...dark, theme: "neon-night", palette: "neon", pattern: "grid", strength: 3, type: "plex" },
+  universe: { ...dark, theme: "universe", palette: "universe", pattern: "dots", strength: 6, type: "plex" },
 };
+
+/** The palettes on a light page; the rest are dark (the theme list marks each with a sun or a moon). */
+export const LIGHT: Palette[] = ["crayola-light", "paper", "solar-light", "pastel"];
 
 /** The look after a change: a theme brings all its settings; anything else makes it custom. */
 export function changed(look: Look, patch: Partial<Look>): Look {

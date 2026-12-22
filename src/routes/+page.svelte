@@ -462,7 +462,7 @@
   .top{grid-column:1/-1; display:grid; grid-template-columns:subgrid; position:relative; z-index:20}
   :global(:root[data-shadow="on"]) .top{box-shadow:var(--shade)}
   .hd{display:flex; align-items:center; height:calc(var(--u) * 5); padding:0 calc(var(--u) * 4)}
-  h1{margin:0; font-family:var(--hand); font-weight:600; font-size:calc(var(--u) * 2.1 * var(--fs) * var(--hs)); line-height:calc(var(--u) * 3); color:var(--ink); letter-spacing:-.01em}
+  h1{margin:0; font-family:var(--title, var(--hand)); font-weight:600; font-size:calc(var(--u) * 2.1 * var(--fs) * var(--hs)); line-height:calc(var(--u) * 3); color:var(--ink); letter-spacing:-.01em}
   /* The scrollbar's room is always kept (11 px, taken from the padding), so one appearing moves nothing. */
   .side{padding:var(--u) calc(var(--u) * 4 - 11px) calc(var(--u) * 2) calc(var(--u) * 4); overflow-y:auto; scrollbar-gutter:stable; scrollbar-width:thin; scrollbar-color:var(--line2) transparent}
   :global(:root[data-shadow="on"]) .side.l{box-shadow:inset -12px 0 16px -16px rgba(0,0,0,.35), inset 0 12px 16px -16px rgba(0,0,0,.25)}

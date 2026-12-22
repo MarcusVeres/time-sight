@@ -3,10 +3,10 @@ import { changed, getLook, setLook, THEMES } from "../src/lib/look";
 import { coreDb } from "./node-db";
 
 describe("the look", () => {
-  it("opens in Marcus Dark", async () => {
+  it("opens in Code at Night (marcus-dark)", async () => {
     expect(await getLook(await coreDb())).toEqual(THEMES["marcus-dark"]);
     expect(THEMES["marcus-dark"]).toMatchObject({ palette: "solar-dark", pattern: "grid", strength: 2, type: "sans", cards: "hours", shadows: false, tint: false, text: 100, headings: 100 });
-    expect(THEMES["marcus-bright"]).toMatchObject({ palette: "crayola-light", strength: 1, type: "hand" });
+    expect(THEMES["marcus-bright"]).toMatchObject({ palette: "crayola-light", strength: 1, type: "marker" });
   });
 
   it("any change makes the look custom", () => {

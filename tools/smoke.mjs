@@ -103,6 +103,14 @@ check("the demo opens in the look picked, in a chapter under way", (await theme(
 check("every card in the demo can be read: its name is there", await w.js(`[...document.querySelectorAll(".card .t")].length > 8 && [...document.querySelectorAll(".card .t")].every((t) => t.getBoundingClientRect().width > 20)`));
 check("nothing sticks out of the sides", await w.js(`[...document.querySelectorAll("aside.side")].every((a) => a.scrollWidth <= a.clientWidth)`));
 await look("demo");
+// The theme pack: the demo in each, readable and accessible.
+for (const [theme, palette] of [["pastel-paper", "pastel"], ["rose-evening", "rose"], ["neon-night", "neon"], ["universe", "universe"]]) {
+  await click("Settings");
+  await pick("Theme", theme);
+  await w.until(`document.documentElement.dataset.theme === "${palette}"`, `the ${theme} theme`);
+  await click("Settings");
+  await look(`demo-${theme}`);
+}
 await w.js(`window.__TAURI_INTERNALS__.invoke("write", { steps: [{ sql: "DELETE FROM blocks", params: [] }] }).then(() => 1)`);
 await w.js(`location.reload(); 1`);
 await sleep(500);
@@ -163,16 +171,17 @@ await pick("Weeks begin on", "1");
 await shows("Weeks begin on Monday");
 await click("Settings");
 await shows("Budgets");
-check("a new core opens in Marcus Dark", (await theme()) === "solar-dark", await theme());
+check("a new core opens in Code at Night", (await theme()) === "solar-dark", await theme());
 await look("plan-dark");
 await click("Settings");
 await shows("Color palette");
-check("Settings name the theme", await w.js(`document.querySelector('select[aria-label="Theme"]').selectedOptions[0].textContent`) === "Marcus Dark");
+check("Settings name the theme", await w.js(`document.querySelector('select[aria-label="Theme"]').selectedOptions[0].textContent`) === "\u263E\uFE0E Code at Night");
 await shows(`${brand.name} ${JSON.parse(readFileSync("package.json", "utf8")).version}`);
 await look("settings");
 await pick("Theme", "marcus-bright");
-await w.until(`document.documentElement.dataset.theme === "crayola-light"`, "Marcus Bright");
-await shows("Theme: Marcus Bright");
+await w.until(`document.documentElement.dataset.theme === "crayola-light"`, "Whiteboard");
+await shows("Theme: Whiteboard");
+check("Whiteboard writes in a marker hand, smaller", await w.js(`getComputedStyle(document.body).fontFamily.includes("Shantell Sans") && document.documentElement.style.getPropertyValue("--fs") === "0.8"`));
 await look("plan-bright");
 await w.js(`location.reload(); 1`);
 await sleep(500);
@@ -344,11 +353,18 @@ check("nothing moves under the pointer", (await listed()) === before, await list
 await list("pointerleave");
 await w.until(`document.querySelector(".projects span.name").textContent === "Spare"`, "Spare, now the biggest, to go first");
 await click("Color and type of Piano");
-await w.until(`document.querySelectorAll(".colors button").length === 9`, "nine colours");
+await w.until(`document.querySelectorAll(".colors button").length === 30`, "thirty colours");
 await look("colours");
 await click("orange");
 await shows("Piano is orange");
 check("a colour shows on the project's cards", await w.js(`document.querySelector('.card[data-label="Piano"]').style.getPropertyValue("--c")`) === "var(--c7)");
+await click("Undo");
+await shows("Piano is purple again");
+await click("Color and type of Piano");
+await w.until(`document.querySelectorAll(".colors button").length === 30`, "the colours again");
+await click("deep teal");
+await shows("Piano is deep teal");
+check("a deeper colour shows too, from the palette's own", await w.js(`(() => { const c = document.querySelector('.card[data-label="Piano"]'); return c.style.getPropertyValue("--c") === "var(--c26)" && getComputedStyle(c).getPropertyValue("--c").trim() !== ""; })()`));
 await click("Undo");
 await shows("Piano is purple again");
 // Types: a hint is suggested, a pick puts the icon on the list and the cards; by type, the colours are the types'.

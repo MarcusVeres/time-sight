@@ -1,4 +1,4 @@
-// TYPES: what kind of thing a project is (Games, Food...), each with an icon (lib/icons.ts) and one of the nine colours.
+// TYPES: what kind of thing a project is (Games, Food...), each with an icon (lib/icons.ts) and one of the thirty colours.
 // A project has one type or none. A core starts with nine, once: they're the person's to rename, add to or remove.
 // The screen colours by event (each project's own colour) or by type; paint() does it in one place, so everything that
 // draws a project follows. Removing a type leaves its projects without one, and hands back what Undo needs.
@@ -55,7 +55,7 @@ async function cleanName(db: Db, name: string, except?: number): Promise<string>
 }
 
 export async function addType(db: Db, name: string, icon = "star"): Promise<Type> {
-  const clean = await cleanName(db, name), color = ((await listTypes(db)).length % 9) + 1;
+  const clean = await cleanName(db, name), color = ((await listTypes(db)).length % 30) + 1;
   const [done] = await db.write([{ sql: "INSERT INTO types (name, color, icon) VALUES (?, ?, ?)", params: [clean, color, icon] }]);
   return { id: done.lastId, name: clean, color, icon };
 }
@@ -63,7 +63,7 @@ export async function addType(db: Db, name: string, icon = "star"): Promise<Type
 /** Saves a type as given (its name cleaned and checked). */
 export async function saveType(db: Db, t: Type): Promise<void> {
   const clean = await cleanName(db, t.name, t.id);
-  if (!Number.isInteger(t.color) || t.color < 1 || t.color > 9) throw new Error("A color is 1 to 9");
+  if (!Number.isInteger(t.color) || t.color < 1 || t.color > 30) throw new Error("A color is 1 to 30");
   await db.write([{ sql: "UPDATE types SET name = ?, color = ?, icon = ? WHERE id = ?", params: [clean, t.color, t.icon, t.id] }]);
 }
 

@@ -10,49 +10,112 @@
 @import "@fontsource/ibm-plex-sans/600.css";
 @import "@fontsource/atkinson-hyperlegible/400.css";
 @import "@fontsource/atkinson-hyperlegible/700.css";
+@import "@fontsource/shantell-sans/400.css";
+@import "@fontsource/shantell-sans/600.css";
+@import "@fontsource/lobster-two/700.css";
 
 /* ---------- themes ---------- */
 :root[data-theme="crayola-light"]{
   color-scheme:light;
   --bg:#ffffff; --surface:#ffffff; --line2:#e2e2de; --ink:#17191c; --text:#30343a; --soft:#5b6066; --faint:#6a6f75; --sleep-line:#8d8d8d; --tile:#f4f4f2;
   --pat:rgba(23,25,28,1); --hover:brightness(.97) saturate(1.15); --lift:0 10px 24px -10px rgba(0,0,0,.35); --shade:0 1px 0 rgba(0,0,0,.01), 0 10px 22px -16px rgba(0,0,0,.09);
-  --c1:#1f75fe; --c2:#7366bd; --c3:#c0448f; --c4:#f2b21b; --c5:#1cac78; --c6:#1dacd6; --c7:#ff7538; --c8:#ee204d; --c9:#8db600; --cnew:#95918c;
+  --c1:#1f75fe; --c2:#7366bd; --c3:#c0448f; --c4:#f2b21b; --c5:#1cac78; --c6:#1dacd6; --c7:#ff7538; --c8:#ee204d; --c9:#8db600; --c10:#af593e; --cnew:#95918c;
   --tint:9%; --pencil-line:50%; --box:40%;
 }
 :root[data-theme="paper"]{
   color-scheme:light;
   --bg:#fafafa; --surface:#ffffff; --line2:#dcdee1; --ink:#15181b; --text:#2f3439; --soft:#5a6066; --faint:#686e74; --sleep-line:#8f8f8f; --tile:#f1f2f3;
   --pat:rgba(21,24,27,1); --hover:brightness(.97) saturate(1.15); --lift:0 10px 24px -10px rgba(0,0,0,.35); --shade:0 1px 0 rgba(0,0,0,.01), 0 10px 22px -16px rgba(0,0,0,.09);
-  --c1:#0a84ff; --c2:#7d3cff; --c3:#ff2d87; --c4:#f5b800; --c5:#00b35a; --c6:#00b4d8; --c7:#ff6a00; --c8:#ff3b30; --c9:#8fb800; --cnew:#8e8e93;
+  --c1:#0a84ff; --c2:#7d3cff; --c3:#ff2d87; --c4:#f5b800; --c5:#00b35a; --c6:#00b4d8; --c7:#ff6a00; --c8:#ff3b30; --c9:#8fb800; --c10:#a2845e; --cnew:#8e8e93;
   --tint:9%; --pencil-line:50%; --box:40%;
 }
 :root[data-theme="solar-light"]{
   color-scheme:light;
   --bg:#fdf6e3; --surface:#fffdf5; --line2:#e4dcc5; --ink:#002b36; --text:#21414a; --soft:#586e75; --faint:#576f75; --sleep-line:#8e8e8e; --tile:#f5eed9;
   --pat:rgba(0,43,54,1); --hover:brightness(.97) saturate(1.15); --lift:0 10px 24px -10px rgba(0,0,0,.3); --shade:0 1px 0 rgba(0,0,0,.01), 0 10px 22px -16px rgba(0,0,0,.08);
-  --c1:#268bd2; --c2:#6c71c4; --c3:#d33682; --c4:#b58900; --c5:#859900; --c6:#2aa198; --c7:#cb4b16; --c8:#dc322f; --c9:#a3b300; --cnew:#93a1a1;
+  --c1:#268bd2; --c2:#6c71c4; --c3:#d33682; --c4:#b58900; --c5:#859900; --c6:#2aa198; --c7:#cb4b16; --c8:#dc322f; --c9:#a3b300; --c10:#9c6b3c; --cnew:#93a1a1;
   --tint:11%; --pencil-line:55%; --box:40%;
 }
 :root, :root[data-theme="solar-dark"]{
   color-scheme:dark;
   --bg:#002b36; --surface:#073642; --line2:#124b5a; --ink:#fdf6e3; --text:#c9d3d1; --soft:#93a1a1; --faint:#869fa4; --sleep-line:#6f6f6f; --tile:#04313d;
   --pat:rgba(253,246,227,1); --hover:brightness(1.2); --lift:0 10px 26px -8px rgba(0,0,0,.7); --shade:0 1px 0 rgba(0,0,0,.06), 0 12px 24px -14px rgba(0,0,0,.19);
-  --c1:#268bd2; --c2:#6c71c4; --c3:#d33682; --c4:#b58900; --c5:#859900; --c6:#2aa198; --c7:#cb4b16; --c8:#dc322f; --c9:#a3b300; --cnew:#839496;
+  --c1:#268bd2; --c2:#6c71c4; --c3:#d33682; --c4:#b58900; --c5:#859900; --c6:#2aa198; --c7:#cb4b16; --c8:#dc322f; --c9:#a3b300; --c10:#b08458; --cnew:#839496;
   --tint:16%; --pencil-line:50%; --box:58%; --on-lived:#fff;
 }
 :root[data-theme="night"]{
   color-scheme:dark;
   --bg:#121315; --surface:#1d2024; --line2:#2f3338; --ink:#f1f3f5; --text:#c8ccd1; --soft:#a1a7ae; --faint:#82898f; --sleep-line:#6e6e6e; --tile:#18191c;
   --pat:rgba(241,243,245,1); --hover:brightness(1.22); --lift:0 10px 26px -8px rgba(0,0,0,.8); --shade:0 1px 0 rgba(0,0,0,.1), 0 12px 24px -14px rgba(0,0,0,.21);
-  --c1:#4da3ff; --c2:#a07bff; --c3:#ff5ea6; --c4:#ffd23f; --c5:#2fd27a; --c6:#33d1ee; --c7:#ff8a3d; --c8:#ff5a52; --c9:#b8e03a; --cnew:#9a9aa0;
+  --c1:#4da3ff; --c2:#a07bff; --c3:#ff5ea6; --c4:#ffd23f; --c5:#2fd27a; --c6:#33d1ee; --c7:#ff8a3d; --c8:#ff5a52; --c9:#b8e03a; --c10:#c9a27a; --cnew:#9a9aa0;
   --tint:12%; --pencil-line:42%; --box:55%;
 }
 :root[data-theme="crayola-dark"]{
   color-scheme:dark;
   --bg:#141414; --surface:#202020; --line2:#333; --ink:#f7f5ef; --text:#d2cfc8; --soft:#aeaba4; --faint:#8b8881; --sleep-line:#757575; --tile:#1a1a1a;
   --pat:rgba(247,245,239,1); --hover:brightness(1.22); --lift:0 10px 26px -8px rgba(0,0,0,.8); --shade:0 1px 0 rgba(0,0,0,.1), 0 12px 24px -14px rgba(0,0,0,.21);
-  --c1:#3f8cff; --c2:#9c8fe0; --c3:#e05aa8; --c4:#fcd975; --c5:#2bd38e; --c6:#3fc8ef; --c7:#ff8a50; --c8:#ff4f73; --c9:#b5e550; --cnew:#a8a49e;
+  --c1:#3f8cff; --c2:#9c8fe0; --c3:#e05aa8; --c4:#fcd975; --c5:#2bd38e; --c6:#3fc8ef; --c7:#ff8a50; --c8:#ff4f73; --c9:#b5e550; --c10:#d1a07a; --cnew:#a8a49e;
   --tint:12%; --pencil-line:42%; --box:55%;
+}
+/* MORE THEMES (2026-12-21): a pastel light, a cozy dark, a vivid dark. Their first nine
+   colours are ordered so neighbours stay apart for colour-blind eyes too (the dataviz skill's validator); text passes AA. */
+:root[data-theme="pastel"]{
+  color-scheme:light;
+  --bg:#fbf9f6; --surface:#ffffff; --line2:#ebe5dd; --ink:#2f2a35; --text:#45404b; --soft:#5f5866; --faint:#6a6371; --sleep-line:#a59ca8; --tile:#f4efe8;
+  --pat:rgba(47,42,53,1); --hover:brightness(.97) saturate(1.1); --lift:0 10px 24px -10px rgba(60,40,70,.3); --shade:0 1px 0 rgba(0,0,0,.01), 0 10px 22px -16px rgba(60,40,70,.1);
+  --c1:#6f93e0; --c2:#f09a6c; --c3:#a98ae0; --c4:#5fbf93; --c5:#d9a63a; --c6:#e384ad; --c7:#9cbc5a; --c8:#58b4d8; --c9:#e5766f; --c10:#c4a287; --cnew:#a49c9a;
+  --tint:16%; --pencil-line:65%; --box:42%; --num:58%; --num-on:var(--ink);
+}
+:root[data-theme="rose"]{
+  color-scheme:dark;
+  --bg:#1d1923; --surface:#26202d; --line2:#3a3142; --ink:#f6eaf0; --text:#ddd0d8; --soft:#b8aab9; --faint:#a495a6; --sleep-line:#6d6072; --tile:#221d29;
+  --pat:rgba(246,234,240,1); --hover:brightness(1.15); --lift:0 10px 26px -8px rgba(0,0,0,.7); --shade:0 1px 0 rgba(0,0,0,.08), 0 12px 24px -14px rgba(0,0,0,.2);
+  --c1:#eb8fa9; --c2:#b4d273; --c3:#c19ef0; --c4:#a3d9a5; --c5:#e06c75; --c6:#7fb4e8; --c7:#f6c177; --c8:#4fc6d0; --c9:#f2a07b; --c10:#d8b4a0; --cnew:#9a8f9c;
+  --tint:15%; --pencil-line:55%; --box:46%; --on-lived:#1d1923;
+}
+:root[data-theme="neon"]{
+  color-scheme:dark;
+  --bg:#151933; --surface:#1e223f; --line2:#2c3462; --ink:#fdf2f8; --text:#e2d9ea; --soft:#bdb0cf; --faint:#a89cc0; --sleep-line:#6e3a63; --tile:#191d38;
+  --pat:rgba(230,97,163,1); --hover:brightness(1.18); --lift:0 10px 26px -8px rgba(0,0,0,.8); --shade:0 1px 0 rgba(0,0,0,.1), 0 12px 24px -14px rgba(0,0,0,.22);
+  --c1:#ff2e88; --c2:#3d8bff; --c3:#ff8cc8; --c4:#6470ff; --c5:#29d9ff; --c6:#a25bff; --c7:#ff5a6e; --c8:#9fb0ff; --c9:#ffb454; --c10:#e83cd6; --cnew:#8d88a8;
+  --tint:15%; --pencil-line:58%; --box:46%; --on-lived:#151933;
+}
+/* UNIVERSE (2026-12-21): thirty paints on a deep violet night, after a "Metaverse" palette Marcus chose, laid out as
+   it is: 11-20 its top row, 1-10 the middle, 21-30 the bottom. The darkest few are kept: some people like that style. */
+:root[data-theme="universe"]{
+  color-scheme:dark;
+  --bg:#120032; --surface:#1b0846; --line2:#30175f; --ink:#f7f1ff; --text:#ddd3f2; --soft:#b9a9dc; --faint:#a594cc; --sleep-line:#5b4790; --tile:#16043c;
+  --pat:rgba(198,170,255,1); --hover:brightness(1.18); --lift:0 10px 26px -8px rgba(0,0,0,.85); --shade:0 1px 0 rgba(0,0,0,.12), 0 12px 24px -14px rgba(0,0,0,.25);
+  --c1:#00fdcd; --c2:#2eb17c; --c3:#67fe64; --c4:#e5fa6a; --c5:#ecd94c; --c6:#f9bf16; --c7:#ec722c; --c8:#fd4b4d; --c9:#ff4200; --c10:#d91237;
+  --c11:#3f4ebb; --c12:#3d0a9b; --c13:#180346; --c14:#501b64; --c15:#711db2; --c16:#a81f73; --c17:#c513ac; --c18:#fe1192; --c19:#f02e78; --c20:#f03183;
+  --c21:#008a89; --c22:#01ccd0; --c23:#06fdf8; --c24:#00cbff; --c25:#6597ff; --c26:#6969d2; --c27:#0872da; --c28:#0029e3; --c29:#1e2f75; --c30:#191b46;
+  --cnew:#8f84b0; --tint:16%; --pencil-line:62%; --box:48%; --on-lived:#120032;
+}
+/* THIRTY COLOURS: 1-10 a palette's own, 11-20 lighter, 21-30 deeper, mixed from the first ten unless a palette names
+   them (Universe does: :root[data-theme] is more specific than :root). */
+:root{ --light:55%; --deep:62%; }
+:root[data-theme="solar-dark"], :root[data-theme="night"], :root[data-theme="crayola-dark"], :root[data-theme="rose"], :root[data-theme="neon"]{ --deep:72%; }
+:root{
+  --c11:color-mix(in oklab, var(--c1) var(--light), #fff);
+  --c12:color-mix(in oklab, var(--c2) var(--light), #fff);
+  --c13:color-mix(in oklab, var(--c3) var(--light), #fff);
+  --c14:color-mix(in oklab, var(--c4) var(--light), #fff);
+  --c15:color-mix(in oklab, var(--c5) var(--light), #fff);
+  --c16:color-mix(in oklab, var(--c6) var(--light), #fff);
+  --c17:color-mix(in oklab, var(--c7) var(--light), #fff);
+  --c18:color-mix(in oklab, var(--c8) var(--light), #fff);
+  --c19:color-mix(in oklab, var(--c9) var(--light), #fff);
+  --c20:color-mix(in oklab, var(--c10) var(--light), #fff);
+  --c21:color-mix(in oklab, var(--c1) var(--deep), #000);
+  --c22:color-mix(in oklab, var(--c2) var(--deep), #000);
+  --c23:color-mix(in oklab, var(--c3) var(--deep), #000);
+  --c24:color-mix(in oklab, var(--c4) var(--deep), #000);
+  --c25:color-mix(in oklab, var(--c5) var(--deep), #000);
+  --c26:color-mix(in oklab, var(--c6) var(--deep), #000);
+  --c27:color-mix(in oklab, var(--c7) var(--deep), #000);
+  --c28:color-mix(in oklab, var(--c8) var(--deep), #000);
+  --c29:color-mix(in oklab, var(--c9) var(--deep), #000);
+  --c30:color-mix(in oklab, var(--c10) var(--deep), #000);
 }
 :root{ --on1:#fff; --on2:#fff; --on3:#fff; --on4:#1b1b1b; --on5:#fff; --on6:#0f2329; --on7:#1b1b1b; --on8:#fff; --on9:#1b1b1b; --onnew:#fff; }
 :root{ --sys:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif; }
@@ -61,6 +124,8 @@
 :root[data-type="atkinson"]{ --hand:"Atkinson Hyperlegible",var(--sys); --ui:"Atkinson Hyperlegible",var(--sys); }
 :root[data-type="mixed"]{ --hand:"Klee One",serif; --ui:var(--sys); }
 :root[data-type="hand"]{ --hand:"Klee One",serif; --ui:"Klee One",serif; }
+/* Whiteboard: a neat marker hand, and Lobster Two for the two big titles only. */
+:root[data-type="marker"]{ --hand:"Shantell Sans",var(--sys); --ui:"Shantell Sans",var(--sys); --title:"Lobster Two",var(--sys); }
 
 /* ---------- the grid ---------- */
 :root{ --u:11px; --z:1; --dw:80px; --pa:.02; --fs:1; --hs:1; --calu:73; }

@@ -5,10 +5,10 @@ import { renameProject } from "../src/lib/domain/rename";
 import { coreDb } from "./node-db";
 
 describe("projects", () => {
-  it("gives each new project the next colour, 1 to 9, then round again", async () => {
+  it("gives each new project the next colour, 1 to 30, then round again", async () => {
     const db = await coreDb();
-    for (let i = 0; i < 10; i++) await addProject(db, `Project ${i}`, 1);
-    expect((await listProjects(db)).map((p) => p.color)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 1]);
+    for (let i = 0; i < 31; i++) await addProject(db, `Project ${i}`, 1);
+    expect((await listProjects(db)).map((p) => p.color)).toEqual([...Array.from({ length: 30 }, (_, i) => i + 1), 1]);
   });
 
   it("refuses a second project with the same name in any case", async () => {
