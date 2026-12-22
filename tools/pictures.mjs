@@ -2,8 +2,8 @@
 // change. Writes docs/screenshots/: plan, roam and stats, and the opening clip (a first chapter drawn, then a week),
 // each as -dark and -light (.webp); and themes.webp, the same week in three themes side by side. Needs ffmpeg with libwebp.
 //   1. node tools/test-window.mjs <scratch folder>      (leave it running)
-//   2. node tools/pictures.mjs <scratch folder>          (ONLY=themes: the themes picture alone; THEMES=a,b,...: which, in threes)
-// It makes a core called Robin in <scratch>/vault-pictures for the clip, and deletes it again.
+//   2. node tools/pictures.mjs <scratch folder>          (ONLY=themes or ONLY=start: that picture alone; THEMES=a,b,...: which, in threes)
+// It makes a core called Alex in <scratch>/vault-pictures for the clip, and deletes it again.
 import { execFileSync } from "node:child_process";
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
@@ -28,6 +28,7 @@ async function shot(file) {
 const ffmpeg = (...args) => execFileSync("ffmpeg", ["-hide_banner", "-loglevel", "error", "-y", ...args]);
 async function still(name) {
   await sleep(700);
+  if (process.env.ONLY === "start") return;
   const png = join(scratch, `${name}.png`);
   await shot(png);
   ffmpeg("-i", png, "-c:v", "libwebp", "-quality", "86", join(out, `${name}.webp`));
@@ -50,8 +51,9 @@ async function title(shade) {
   await w.until(`!!document.querySelector("nav")`, "the title screen");
 }
 
-// ONLY=themes makes the themes picture alone.
-for (const shade of process.env.ONLY === "themes" ? [] : ["dark", "light"]) {
+// ONLY=themes makes the themes picture alone; ONLY=start the opening clip alone.
+const only = process.env.ONLY;
+for (const shade of only === "themes" ? [] : ["dark", "light"]) {
   rmSync(vault, { recursive: true, force: true });
   rmSync(frames, { recursive: true, force: true });
   mkdirSync(frames, { recursive: true });
@@ -78,7 +80,7 @@ for (const shade of process.env.ONLY === "themes" ? [] : ["dark", "light"]) {
   // The clip: a new person, the pencil showing the pull, their first chapter breathing, then a week like the demo's.
   await title(shade);
   await click("New");
-  await w.js(`(() => { const i = document.querySelector("#new-name"); i.value = "Robin"; i.dispatchEvent(new Event("input", { bubbles: true })); })()`);
+  await w.js(`(() => { const i = document.querySelector("#new-name"); i.value = "Alex"; i.dispatchEvent(new Event("input", { bubbles: true })); })()`);
   await click("Start");
   await w.until(`!!document.querySelector(".coach")`, "the first chapter's map");
   await quiet();
@@ -102,6 +104,7 @@ for (const shade of process.env.ONLY === "themes" ? [] : ["dark", "light"]) {
     "-map", "[v]", "-loop", "0", "-c:v", "libwebp_anim", "-quality", "72", "-compression_level", "6", join(out, `start-${shade}.webp`));
   console.log(`${shade}: done`);
 }
+if (only === "start") { rmSync(vault, { recursive: true, force: true }); await w.send("Emulation.clearDeviceMetricsOverride"); console.log(`Clips in ${out}`); process.exit(0); }
 // The six themes, three by two in the app's order: the same week of the demo, the calendar's part of the screen in each.
 // The gaps are transparent, so the picture sits well on GitHub's light and dark pages.
 const THEMES = (process.env.THEMES ?? "marcus-dark,rose-evening,neon-night,pastel-paper,universe,marcus-bright").split(",");
