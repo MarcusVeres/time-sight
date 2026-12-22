@@ -86,7 +86,7 @@ await w.until(`document.documentElement.dataset.theme === "solar-dark"`, "a dark
 await look("title-dark");
 await w.js(`window.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowDown", bubbles: true, cancelable: true })); document.activeElement.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowDown", bubbles: true, cancelable: true })); 1`);
 check("the arrow keys walk the menu", (await w.js(`document.activeElement.querySelector("b")?.textContent`)) === "New");
-for (const [place, said] of [["Settings", "Saves in"], ["About", "Nothing leaves your computer"], ["Load", "Nothing saved on this computer yet."]]) {
+for (const [place, said] of [["Settings", "Saves in"], ["About", "Your data never leaves your computer"], ["Load", "Nothing saved on this computer yet."]]) {
   await click(place);
   await shows(said);
   await look(`title-${place.toLowerCase()}`);
@@ -178,6 +178,10 @@ await shows("Color palette");
 check("Settings name the theme", await w.js(`document.querySelector('select[aria-label="Theme"]').selectedOptions[0].textContent`) === "\u263E\uFE0E Code at Night");
 await shows(`${brand.name} ${JSON.parse(readFileSync("package.json", "utf8")).version}`);
 await look("settings");
+// Updates go online only when asked: the button checks, and says what it found (this copy is a test build: whichever answer).
+check("nothing is checked until asked", await w.js(`[...document.querySelectorAll("button")].some((b) => b.textContent === "Check for updates")`));
+await click("Check for updates");
+await w.until(`["This is the newest version.", " is ready.", "Couldn't check for updates"].some((t) => document.querySelector(".updates").innerText.includes(t))`, "an answer about updates", 30);
 await pick("Theme", "marcus-bright");
 await w.until(`document.documentElement.dataset.theme === "crayola-light"`, "Whiteboard");
 await shows("Theme: Whiteboard");

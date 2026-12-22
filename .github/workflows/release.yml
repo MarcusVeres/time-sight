@@ -3,6 +3,9 @@
 # is published by hand. The version comes from package.json and src-tauri/Cargo.toml (keep the tag the same).
 # The draft is made once, before the builds, so three builds at once can't make three drafts. Its text:
 # .github/release-notes.md. A value holding ": " must be quoted, or GitHub rejects the whole file.
+# UPDATES: each build is signed with the updater's private key (two repository secrets, TAURI_SIGNING_PRIVATE_KEY and
+# its _PASSWORD; the public half is in tauri.conf.json), and the builds together write latest.json into the release,
+# which the app reads when the person clicks Check for updates (lib/updates.ts).
 
 name: Release
 
@@ -86,6 +89,8 @@ jobs:
       - uses: tauri-apps/tauri-action@v0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
         with:
           releaseId: ${{ needs.draft.outputs.id }}
           args: ${{ matrix.args }}

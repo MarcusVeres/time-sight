@@ -2,9 +2,8 @@
   // SETTINGS: the look (a theme, or each setting on its own: any change makes it "Custom"), the open chapter's name, days and
   // the shape of a day in it,
   // the window, and the core (its name, Export, back to the title screen; the demo can only be left). Every change says it happened (the page saves and says). At the foot,
-  // the app's version, so an update (npm run release) can be seen to have landed.
-  import { NAME } from "$lib/brand";
-  import { getVersion } from "@tauri-apps/api/app";
+  // the app's version, so an update can be seen to have landed, and Check for updates (Updates.svelte).
+  import Updates from "$lib/components/Updates.svelte";
   import type { Chapter } from "$lib/domain/chapters";
   import type { Pattern } from "$lib/domain/patterns";
   import { isChanged, LIGHT, THEMES as LOOKS, type Look, type ThemeName } from "$lib/look";
@@ -29,8 +28,6 @@
     onlook(as, `${name(THEMES as string[][], theme)}, as it comes`);
   }
   const name = (list: string[][], v: string) => list.find(([k]) => k === v)?.[1] ?? v;
-  let version = $state("");
-  getVersion().then((v) => (version = v), () => {});
   const value = (e: Event) => (e.currentTarget as HTMLSelectElement | HTMLInputElement).value;
   // A refused change puts the input back to the plan as it is (the plan didn't change, so nothing else would).
   function setPlan(e: Event, key: keyof Chapter, v: string | number) {
@@ -110,7 +107,7 @@
 
   <h2>{demo ? "The demo" : "Your file"}</h2>
   <div class="core"><span>{demo ? "Nothing is kept" : coreName}</span>{#if !demo}<button type="button" onclick={onexport}>Export…</button>{/if}<button type="button" onclick={onswitch}>{demo ? "Leave the demo" : "Title screen"}</button></div>
-  {#if version}<p class="version">{NAME} {version}</p>{/if}
+  <div class="version"><Updates /></div>
 </div>
 
 <style>

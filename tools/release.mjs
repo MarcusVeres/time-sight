@@ -46,7 +46,8 @@ writeFileSync("src-tauri/Cargo.toml", cargo);
 console.log(`${brand.name} ${old} -> ${next}`);
 
 // 3. The installer. Cargo decides where it lands (this PC keeps Rust's output outside Dropbox).
-const built = spawnSync(process.execPath, [resolve("node_modules/@tauri-apps/cli/tauri.js"), "build", "--bundles", "nsis"], { stdio: "inherit", env });
+// No update files: they need the signing key, and this copy is updated by running this again (GitHub's builds make them).
+const built = spawnSync(process.execPath, [resolve("node_modules/@tauri-apps/cli/tauri.js"), "build", "--bundles", "nsis", "--config", JSON.stringify({ bundle: { createUpdaterArtifacts: false } })], { stdio: "inherit", env });
 // `npm run build` remakes build/: Dropbox must ignore it again (a no-op on a computer without Dropbox).
 try { ps(`Set-Content -Path '${resolve("build")}' -Stream com.dropbox.ignored -Value 1`); } catch { /* not on Dropbox */ }
 if (built.status !== 0) { putBack(); fail(`The build failed; the version is back to ${old}. Nothing was installed.`); }

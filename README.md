@@ -52,8 +52,8 @@ Six themes to start from. Change the colors, fonts, patterns and sizes as you li
    click **Open Anyway**. The release page says which file is for your computer.
 3. **Open Time Sight.** Choose **Demo** to look around, or **New** to start your own.
 
-**To update,** download the newest installer from [Releases](https://github.com/MarcusVeres/time-sight/releases/latest) and run
-it. It installs over the old version, and your data stays where it is.
+**To update,** click **Check for updates** at the bottom of Settings (from version 0.5.0). Or download the newest installer
+from [Releases](https://github.com/MarcusVeres/time-sight/releases/latest) and run it. Either way your data stays where it is.
 
 ### Or let an AI walk you through it
 
@@ -69,8 +69,9 @@ time. After each step, ask me what I see before you go on.
 
 ## Private
 
-- Nothing leaves your computer.
-- There's no cloud, and nothing gets sent anywhere.
+- Your data never leaves your computer.
+- There's no cloud, and none of your data is sent anywhere.
+- It goes online only when you click **Check for updates**, to ask GitHub for the newest version.
 - Your data is kept on your hard drive.
 - Time Sight saves daily backups of your data.
 - You can export all your data as one file.
