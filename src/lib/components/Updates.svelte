@@ -3,7 +3,7 @@
   // it's clicked (lib/updates.ts). Found: the new version and Install and restart. Facts only: no nagging, no badge.
   import { getVersion } from "@tauri-apps/api/app";
   import { NAME } from "$lib/brand";
-  import { findUpdate, installUpdate, type Update } from "$lib/updates";
+  import { checkFailed, findUpdate, installUpdate, type Update } from "$lib/updates";
 
   type State = { at: "idle" } | { at: "checking" } | { at: "newest" } | { at: "found"; update: Update } | { at: "installing"; done: number | null } | { at: "failed"; what: string };
   let version = $state(""), now = $state<State>({ at: "idle" });
@@ -14,8 +14,8 @@
     try {
       const update = await findUpdate();
       now = update ? { at: "found", update } : { at: "newest" };
-    } catch {
-      now = { at: "failed", what: "Couldn't check for updates: offline, or GitHub didn't answer." };
+    } catch (e) {
+      now = { at: "failed", what: checkFailed(e) };
     }
   }
   async function install(update: Update) {

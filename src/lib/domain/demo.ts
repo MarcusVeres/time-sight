@@ -43,7 +43,7 @@ const CHAPTERS: { name: string; ago: number; days: number; more: string[] }[] = 
 ];
 
 const OCCASIONS: { name: string; days: number; yearly: boolean; icon: string }[] = [
-  { name: "Robin", days: 3 - 730, yearly: true, icon: "cake" }, { name: "Dinner with old friends", days: 2, yearly: false, icon: "star" },
+  { name: "Alex", days: 3 - 730, yearly: true, icon: "cake" }, { name: "Dinner with old friends", days: 2, yearly: false, icon: "star" },
   { name: "Send it to the publisher", days: 4, yearly: false, icon: "flag" }, { name: "Ash", days: 40 - 1095, yearly: true, icon: "cake" },
   { name: "The 10K", days: -351, yearly: false, icon: "flag" }, { name: "Moved in", days: -540, yearly: true, icon: "heart" },
 ];

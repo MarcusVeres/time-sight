@@ -64,7 +64,7 @@
   --bg:#fbf9f6; --surface:#ffffff; --line2:#ebe5dd; --ink:#2f2a35; --text:#45404b; --soft:#5f5866; --faint:#6a6371; --sleep-line:#a59ca8; --tile:#f4efe8;
   --pat:rgba(47,42,53,1); --hover:brightness(.97) saturate(1.1); --lift:0 10px 24px -10px rgba(60,40,70,.3); --shade:0 1px 0 rgba(0,0,0,.01), 0 10px 22px -16px rgba(60,40,70,.1);
   --c1:#6f93e0; --c2:#f09a6c; --c3:#a98ae0; --c4:#5fbf93; --c5:#d9a63a; --c6:#e384ad; --c7:#9cbc5a; --c8:#58b4d8; --c9:#e5766f; --c10:#c4a287; --cnew:#a49c9a;
-  --tint:16%; --pencil-line:65%; --box:42%; --num:58%; --num-on:var(--ink);
+  --tint:16%; --pencil-line:65%; --box:42%; --num:45%; /* its hours in a card are drawn regular, not bold: 4.5:1 */
 }
 :root[data-theme="rose"]{
   color-scheme:dark;

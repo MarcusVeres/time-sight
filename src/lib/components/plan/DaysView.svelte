@@ -24,7 +24,7 @@
 <div class="daysview" style:--days={days.length}>
   <div></div>
   {#each days as day}
-    <div class="dh" class:today={day === today}><DayTile {day} {blocks} {projects} {occasions} lived={false} {onday} onflipday={(to) => onflipday(day, to)} /></div>
+    <div class="dh" class:today={day === today}><DayTile {day} today={day === today} {blocks} {projects} {occasions} lived={false} {onday} onflipday={(to) => onflipday(day, to)} /></div>
   {/each}
   <div class="yax">{#each Array.from({ length: Math.floor(top / 2) + 1 }, (_, i) => i * 2) as h}<span style:bottom={height(h)}>{h} h</span>{/each}</div>
   {#each days as day, i}

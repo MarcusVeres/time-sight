@@ -56,10 +56,20 @@ const typeIn = (label, text, key = "Enter") => w.js(`(() => { const i = document
   i.focus(); i.value = ${JSON.stringify(text)}; i.dispatchEvent(new Event("input", { bubbles: true }));
   i.dispatchEvent(new KeyboardEvent("keydown", { key: ${JSON.stringify(key)}, bubbles: true })); })()`);
 /** A point on day i of the calendar at an hour: the hours wrap (five days tall), so in the copy that's in view. */
-const hourPoint = (i, hour) => w.js(`(() => { const r = document.querySelector('.track[data-day="${i}"]').getBoundingClientRect(), c = document.querySelector(".cal").getBoundingClientRect();
+// A point at an hour of a day, on screen: the calendar shows only as many hours as the window has room for (the zoom
+// sets their size), so an hour out of sight is scrolled to first, the middle copy's, as a person would.
+const pointAt = (i, hour) => w.js(`(() => { const r = document.querySelector('.track[data-day="${i}"]').getBoundingClientRect(), c = document.querySelector(".cal").getBoundingClientRect();
   const head = document.querySelector(".dh").getBoundingClientRect().bottom, strips = [...document.querySelectorAll(".hours")].map((s) => s.getBoundingClientRect());
-  const ys = [2, 3, 1, 4, 0].map((k) => strips[k].top + strips[k].height * ${hour} / 24);
-  return { x: r.left + r.width / 2, y: ys.find((y) => y > head && y < c.bottom) ?? ys[0] }; })()`);
+  const ys = [2, 3, 1, 4, 0].map((k) => strips[k].top + strips[k].height * ${hour} / 24), y = ys.find((y) => y > head + 4 && y < c.bottom - 4);
+  return { x: r.left + r.width / 2, y: y ?? ys[0], seen: y !== undefined }; })()`);
+async function hourPoint(i, hour) {
+  const p = await pointAt(i, hour);
+  if (p.seen) return p;
+  await w.js(`(() => { const c = document.querySelector(".cal"), s = document.querySelectorAll(".hours")[2].getBoundingClientRect(), box = c.getBoundingClientRect();
+    c.scrollTop += s.top + s.height * ${hour} / 24 - (box.top + box.bottom) / 2; return 1; })()`);
+  await sleep(400);
+  return pointAt(i, hour);
+}
 const mouse = (type, p) => w.js(`(() => { const t = document.elementFromPoint(${p.x}, ${p.y});
   t.dispatchEvent(new MouseEvent(${JSON.stringify(type)}, { bubbles: true, button: 0, clientX: ${p.x}, clientY: ${p.y} })); return t.className; })()`);
 
@@ -455,23 +465,36 @@ const dayX = (i) => w.js(`document.querySelector('.dh[data-day="${i}"]').getBoun
 const calLeft = await w.js(`document.querySelector(".cal").getBoundingClientRect().left`);
 check("zooming in keeps today in view", (await dayX(0)) > calLeft - 1, String(await dayX(0)));
 await zoomTo("Zoom out");
-// The tabs: Act, then Plan. The wheel scrolls the hours at the system's speed; Ctrl or Shift + wheel steps a day.
-check("the tabs are Act, Plan, Days, Month, Roam, Stats", JSON.stringify(await w.js(`[...document.querySelectorAll('[aria-label="View"] button')].map((b) => b.textContent.trim())`)) === JSON.stringify(["Act", "Plan", "Days", "Month", "Roam", "Stats"]),
+// The tabs: Plan, then Act, each saying what it shows on hover. The wheel scrolls the hours at the system's speed; Shift + wheel steps a day;
+// Ctrl + wheel (or a pinch) is the zoom, which sizes everything, while the window only decides how much shows.
+check("the tabs are Plan, Act, Days, Month, Roam, Stats, each with a hint", JSON.stringify(await w.js(`[...document.querySelectorAll('[aria-label="View"] button')].map((b) => b.textContent.trim() + (b.title ? "+" : ""))`)) === JSON.stringify(["Plan+", "Act+", "Days+", "Month+", "Roam+", "Stats+"]),
   JSON.stringify(await w.js(`[...document.querySelectorAll('[aria-label="View"] button')].map((b) => b.textContent.trim())`)));
 const wheel = (opts) => w.js(`(() => { const e = new WheelEvent("wheel", { bubbles: true, cancelable: true, ...${JSON.stringify(opts)} });
   document.querySelector(".cal").dispatchEvent(e); return e.defaultPrevented; })()`);
 check("a plain wheel is left to the system", (await wheel({ deltaY: 100 })) === false);
 check("Shift + wheel steps a day", (await wheel({ deltaY: 100, shiftKey: true })) === true);
+const unit = () => w.js(`getComputedStyle(document.documentElement).getPropertyValue("--u").trim()`);
+check("the zoom starts at 1×: a 13-pixel unit, whatever the window", (await unit()) === "13px", await unit());
+await wheel({ deltaY: -100, ctrlKey: true });
+await shows("Zoom 1.1×");
+check("Ctrl + wheel zooms: everything a size up", (await unit()) === "14px", await unit());
+await w.js(`window.dispatchEvent(new KeyboardEvent("keydown", { key: "0", ctrlKey: true, bubbles: true, cancelable: true })); 1`);
+await w.until(`getComputedStyle(document.documentElement).getPropertyValue("--u").trim() === "13px"`, "Ctrl + 0 back to 1×");
+await w.send("Emulation.setDeviceMetricsOverride", { width: 1100, height: 650, deviceScaleFactor: 1, mobile: false });
+await sleep(400);
+check("a smaller window shows less, at the same size", (await unit()) === "13px" && (await w.js(`document.querySelector(".cal").clientHeight < 600`)), await unit());
+await w.send("Emulation.clearDeviceMetricsOverride");
+await sleep(400);
 // The hours wrap: past midnight, the same date's small hours and morning; the scroll settles in the middle day.
 const hourPx = await w.js(`document.querySelector(".hours").getBoundingClientRect().height / 24`);
 const eight = (k) => `(document.querySelectorAll(".hours")[${k}].offsetTop + ${hourPx} * 20)`; // 20:00 of a copy at the top
 await w.js(`document.querySelector(".cal").scrollTop = ${eight(3)}; 1`);
 await w.until(`Math.abs(document.querySelector(".cal").scrollTop - ${eight(2)}) < 2`, "the scroll to settle in the middle day");
-const eleven = await hourPoint(0, 11);
-check("past midnight comes the same date's morning", await w.js(`document.elementFromPoint(${eleven.x}, ${eleven.y})?.closest(".card")?.dataset.label`) === "Weeding");
 check("the seam is a real gap, 10 to 20 pixels", await w.js(`(() => { const [a, b] = [...document.querySelectorAll(".hours")].map((s) => s.getBoundingClientRect()); const g = b.top - a.bottom; return g >= 10 && g <= 20; })()`));
 check("a quiet seam marks midnight in view", await w.js(`(() => { const c = document.querySelector(".cal").getBoundingClientRect();
   return [...document.querySelectorAll(".seam")].filter((s) => { const y = s.getBoundingClientRect().top; return y > c.top && y < c.bottom; }).length; })()`) === 1);
+const eleven = await hourPoint(0, 11);
+check("past midnight comes the same date's morning", await w.js(`document.elementFromPoint(${eleven.x}, ${eleven.y})?.closest(".card")?.dataset.label`) === "Weeding");
 await look("seam");
 // Dragged down over the seam, a card stops at it, on its own date:
 const late = (await ask("SELECT id FROM blocks WHERE label = 'Piano' AND note = 'scales'"))[0].id;
@@ -537,6 +560,9 @@ const arrows = async () => {
   return at;
 };
 const arrowsBefore = await arrows();
+// The chapter is wider than this window: at its last day, the arrow on the right starts the next one.
+await w.js(`document.querySelector(".cal").scrollLeft = 1e6; 1`);
+await w.until(`[...document.querySelectorAll("button")].some((b) => b.ariaLabel === "Start a new chapter")`, "the end of the chapter");
 await click("Start a new chapter");
 await w.until(`!!document.querySelector('form[aria-label="New chapter"]')`, "the new chapter's form");
 await look("new-chapter");
@@ -591,9 +617,10 @@ await w.until(`document.querySelectorAll(".dh .tile").length === 12`, "the first
 const budgetsNow = async () => JSON.stringify(await ask("SELECT * FROM budgets ORDER BY chapter_id, project_id"));
 const opened = async () => (await ask("SELECT value FROM settings WHERE key = 'chapter'"))[0].value;
 const openBefore = await opened(), budgetsBefore = await budgetsNow();
-await click("Zoom out");
+for (let i = 0; i < 12 && !(await w.js(`!!document.querySelector(".map")`)); i++) { await click("Zoom out"); await sleep(120); }
 await mapped(thisYear);
-check("zooming out past 1× is the map: twelve months, every day, a dot for the days with cards",
+await w.js(`window.dispatchEvent(new KeyboardEvent("keydown", { key: "0", ctrlKey: true, bubbles: true, cancelable: true })); 1`);
+check("zooming out past the smallest size is the map: twelve months, every day, a dot for the days with cards",
   (await w.js(`document.querySelectorAll(".map .row[data-month]").length + " " + (document.querySelectorAll(".map .day").length >= 365)`)) === "12 true"
   && (await w.js(`document.querySelectorAll(".map .all").length`)) === (await ask(`SELECT COUNT(DISTINCT day) AS n FROM blocks WHERE day LIKE '${thisYear}-%'`))[0].n);
 check("the chapters stand side by side, with what they were made of", (await w.js(`document.querySelectorAll('aside[aria-label="Insights"] .bar .part').length`)) > 0);

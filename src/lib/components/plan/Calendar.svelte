@@ -15,8 +15,8 @@
   // them; the now line on today. Cards: a click selects and lifts one (only it can be resized), a drag moves it with a
   // shadow (across days too), its edges resize it, its box marks it done, a double click or F2 renames it, a middle click
   // or Delete erases it (Undo on the status line). A click or a drag on an empty stretch goes to the page
-  // (onclickday, ondragday), which fills it. The wheel scrolls the hours at the system's speed; Ctrl or Shift + wheel: a
-  // day. Times snap to the quarter hour.
+  // (onclickday, ondragday), which fills it. The wheel scrolls the hours at the system's speed; Shift + wheel: a
+  // day (Ctrl + wheel is the zoom's, +layout.svelte). Times snap to the quarter hour.
   import Card from "./Card.svelte";
   import DayTile from "./DayTile.svelte";
   import { moveBlock, eraseBlock, restoreBlock, setDone, setNote, type Block } from "$lib/domain/blocks";
@@ -58,7 +58,7 @@
   const snap = (h: number, per = 4) => Math.round(h * per) / per;
 
   // ---- scrolling: open at the evening (or where it was left); keep the hour and the day when the zoom changes ----
-  let opened = false, lastZoom = 0, lastDw = 0;
+  let opened = false, lastHour = 0, lastDw = 0; // an hour's height (px), and a day's width, when last drawn
   // The hours in view, to the whole hour (so a scroll redraws the cards only when an hour goes by).
   let view = $state({ top: 24 * MIDDLE, hours: 24 });
   const hourPx = () => size.u * 4 * size.zv;
@@ -68,7 +68,7 @@
     const { u, zv, calu, dw } = size;
     if (!cal || !u) return;
     if (!opened) {
-      opened = true; lastZoom = zv; lastDw = dw;
+      opened = true; lastHour = u * 4 * zv; lastDw = dw;
       const back = left;
       requestAnimationFrame(() => {
         if (back) { cal!.scrollTop = (MIDDLE * (24 + gapAt(zv)) + back.hours) * u * 4 * zv; cal!.scrollLeft = back.days * dw; }
@@ -78,9 +78,10 @@
       });
       return;
     }
-    if (zv !== lastZoom) {
-      const at = cal.scrollTop / (u * 4 * lastZoom), was = gapAt(lastZoom), hour = Math.round(at - copyOf(at, was) * (24 + was));
-      lastZoom = zv;
+    if (u * 4 * zv !== lastHour) {
+      // Taller or shorter hours: the hour at the top stays at the top.
+      const at = cal.scrollTop / lastHour, hour = at - copyOf(at, gap) * (24 + gap);
+      lastHour = u * 4 * zv;
       requestAnimationFrame(() => { cal!.scrollTop = (MIDDLE * (24 + gapAt(zv)) + hour) * u * 4 * zv; report(); });
     }
     if (dw !== lastDw) {
@@ -106,7 +107,9 @@
     if (opened && (top < 2 || top > (24 + gap) * COPIES - hours - 2)) settle();
     if (opened) left = { hours: cal.scrollTop / hourPx() - copyOf(cal.scrollTop / hourPx(), gap) * (24 + gap), days: cal.scrollLeft / size.dw };
     const first = Math.round(cal.scrollLeft / size.dw), count = Math.max(1, Math.floor((cal.clientWidth - 5 * size.u) / size.dw));
-    oninview([Math.min(first, days.length - 1), Math.min(days.length - 1, first + count - 1)]);
+    // Scrolled to an end, that end's day is in view, whatever the rounding says (else the arrow would offer more days).
+    const atStart = cal.scrollLeft <= 1, atEnd = cal.scrollLeft >= cal.scrollWidth - cal.clientWidth - 1;
+    oninview([atStart ? 0 : Math.min(first, days.length - 1), atEnd ? days.length - 1 : Math.min(days.length - 1, first + count - 1)]);
   }
   /** Back into the middle copy at the same hour, the cards with it before the next paint: nothing on screen changes. */
   function settle() {
@@ -120,7 +123,8 @@
   // Up and down is the system's own scrolling (a smooth slide per notch lost distance on a quick wheel); sideways, a
   // day at a time.
   function wheel(e: WheelEvent) {
-    const sideways = e.ctrlKey || e.shiftKey || Math.abs(e.deltaX) > Math.abs(e.deltaY);
+    if (e.ctrlKey || e.metaKey) return; // the zoom's
+    const sideways = e.shiftKey || Math.abs(e.deltaX) > Math.abs(e.deltaY);
     if (!sideways || !cal) return;
     const dir = Math.sign(e.deltaX || e.deltaY);
     if (!dir) return;
@@ -251,7 +255,7 @@
     if (picked !== null && !(e.target as HTMLElement).closest?.(".card, .track")) picked = null;
   }
   const shown = $derived(dragSel ?? selection);
-  const lines = $derived(Array.from({ length: 24 }, (_, h) => h).filter((h) => h % 2 === 0 || size.zv > 1));
+  const lines = $derived(Array.from({ length: 24 }, (_, h) => h).filter((h) => h % 2 === 0 || size.u >= 20));
 </script>
 
 <svelte:window onpointermove={pointermove} onpointerup={pointerup} onpointercancel={drop} onblur={drop} onmousemove={mousemove} onmouseup={mouseup} onmousedown={outside} />
@@ -265,7 +269,7 @@
     {#each days as day, i (day)}
       <div class="dh paper" class:today={day === today} class:hot={hot === i} data-day={i} style:grid-column={i + 2}
         role="presentation" onmouseenter={() => (hot = i)} onmouseleave={() => (hot = null)}>
-        <DayTile {day} {blocks} {projects} {occasions} {lived} {onday} onflipday={(to) => flipDay(day, to)} />
+        <DayTile {day} today={day === today} {blocks} {projects} {occasions} {lived} {onday} onflipday={(to) => flipDay(day, to)} />
       </div>
     {/each}
     <div class="gutter paper">

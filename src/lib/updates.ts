@@ -13,6 +13,12 @@ export type { Update };
 /** The newer version, if there is one (null: this is the newest). Throws when GitHub can't be reached. */
 export const findUpdate = (): Promise<Update | null> => check({ timeout: 20_000 });
 
+/** What to say when a check fails. GitHub answered with a newer version that has nothing for this computer (its build
+ *  isn't uploaded yet, or went missing: the updater names the `platforms` it looked for), or there was no answer. */
+export const checkFailed = (e: unknown): string => /`platforms` object/.test(String(e))
+  ? "There's a new version, but it isn't ready for this computer yet. Please try again later."
+  : "Couldn't check for updates: offline, or GitHub didn't answer.";
+
 /** Downloads and installs it, telling how far it got (0 to 1; null while the size isn't known), then starts again. */
 export async function installUpdate(update: Update, progress: (done: number | null) => void): Promise<void> {
   let total = 0, got = 0;

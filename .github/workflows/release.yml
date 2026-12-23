@@ -4,8 +4,9 @@
 # The draft is made once, before the builds, so three builds at once can't make three drafts. Its text:
 # .github/release-notes.md. A value holding ": " must be quoted, or GitHub rejects the whole file.
 # UPDATES: each build is signed with the updater's private key (two repository secrets, TAURI_SIGNING_PRIVATE_KEY and
-# its _PASSWORD; the public half is in tauri.conf.json), and the builds together write latest.json into the release,
-# which the app reads when the person clicks Check for updates (lib/updates.ts).
+# its _PASSWORD; the public half is in tauri.conf.json). When all three are in, the last job writes latest.json into
+# the release, once (tools/updater-json.cjs), which the app reads when the person clicks Check for updates
+# (lib/updates.ts). The builds don't write it themselves: two finishing at once saved over each other's lines.
 
 name: Release
 
@@ -94,3 +95,26 @@ jobs:
         with:
           releaseId: ${{ needs.draft.outputs.id }}
           args: ${{ matrix.args }}
+          includeUpdaterJson: false # the updates job writes it, once
+
+  updates:
+    name: Update file
+    needs: [draft, build]
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const { updaterJson } = require("./tools/updater-json.cjs");
+            const { owner, repo } = context.repo, release_id = Number("${{ needs.draft.outputs.id }}");
+            const version = require("./package.json").version;
+            const assets = await github.paginate(github.rest.repos.listReleaseAssets, { owner, repo, release_id });
+            const read = async (name) => {
+              const { data } = await github.rest.repos.getReleaseAsset({ owner, repo, asset_id: assets.find((a) => a.name === name).id, headers: { accept: "application/octet-stream" } });
+              return Buffer.from(data).toString("utf8");
+            };
+            const json = await updaterJson({ version, assets, read, base: `https://github.com/${owner}/${repo}/releases/download/v${version}` });
+            for (const old of assets.filter((a) => a.name === "latest.json")) await github.rest.repos.deleteReleaseAsset({ owner, repo, asset_id: old.id });
+            await github.rest.repos.uploadReleaseAsset({ owner, repo, release_id, name: "latest.json", data: JSON.stringify(json, null, 2), headers: { "content-type": "application/json" } });
+            core.info(`latest.json: ${Object.keys(json.platforms).join(", ")}`);

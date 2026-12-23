@@ -2,7 +2,7 @@
   // THE TITLE SCREEN, like a game's (Marcus, 2026-12-21): Demo, New, Load; Settings, About, Quit; and first of all, once
   // there's something to go on with, Continue. Light and dark in the corner, one click, so it's comfortable from the start
   // (a core made or a demo opened here begins with that look). Shown while nothing is open. The arrow keys walk the menu;
-  // Escape comes back to it. The words are for someone who has never seen the app: no "core" and no "vault".
+  // Escape comes back to it. Its text is sized by the zoom (13.5 px at 1x, as on a 1920x1080 screen in full). The words are for someone who has never seen the app: no "core" and no "vault".
   import { NAME } from "$lib/brand";
   import { onMount } from "svelte";
   import logo from "../../../../src-tauri/app-icon.svg?url";
@@ -11,6 +11,7 @@
   import { QUOTES, quoteOfTheDay } from "$lib/quotes";
   import { tauriDb } from "$lib/tauri-db";
   import { isoDate } from "$lib/time";
+  import { zoom } from "$lib/zoom.svelte";
   import { quit, setShade, shade, showShade, themeOf, type Shade } from "$lib/window";
   import About from "./About.svelte";
   import LoadGame from "./Load.svelte";
@@ -71,7 +72,7 @@
 
 <svelte:window onkeydown={key} />
 
-<main class="title paper">
+<main class="title paper" style:--t="{13.5 * zoom.at}px">
   <div class="shades" role="group" aria-label="Light or dark">
     <button type="button" aria-pressed={look === "light"} aria-label="Light" title="Light" onclick={() => pickShade("light")}>
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" /></svg></button>
@@ -109,7 +110,7 @@
 </main>
 
 <style>
-  .title{--t:clamp(10px, 1.25vh, 17px); min-height:100vh; display:grid; grid-template-rows:1fr auto; justify-items:center; color:var(--text); font-family:var(--ui); font-size:calc(var(--t) * 1.25); line-height:1.5}
+  .title{min-height:100vh; display:grid; grid-template-rows:1fr auto; justify-items:center; color:var(--text); font-family:var(--ui); font-size:calc(var(--t) * 1.25); line-height:1.5}
   /* from the top, not centred: the name stays put from page to page */
   .middle{align-self:start; width:min(calc(var(--t) * 46), calc(100vw - 48px)); padding:min(calc(var(--t) * 17), 20vh) 0 calc(var(--t) * 2)}
   header{display:flex; align-items:center; gap:calc(var(--t) * 2.2); margin-bottom:calc(var(--t) * 4)}

@@ -47,15 +47,16 @@
   import { say, sayError } from "$lib/status.svelte";
   import { tauriDb } from "$lib/tauri-db";
   import { addDays, clock, hoursText, isoDate, nowHour, rangeText } from "$lib/time";
-  import { units, ZOOMS } from "$lib/units";
+  import { units } from "$lib/units";
+  import { setZoom, zoom as sized, zoomText } from "$lib/zoom.svelte";
 
   let { data } = $props();
 
-  // This computer's: which view and how far zoomed in.
+  // This computer's: which view (and the zoom, lib/zoom.svelte.ts).
   const kept = localStorage.getItem(`${FILE}.view`);
   let view = $state<View>((["plan", "lived", "days", "month"] as View[]).find((v) => v === kept) ?? "plan");
-  let zoom = $state(ZOOMS.includes(Number(localStorage.getItem(`${FILE}.zoom`))) ? Number(localStorage.getItem(`${FILE}.zoom`)) : 1);
-  $effect(() => { localStorage.setItem(`${FILE}.view`, view); localStorage.setItem(`${FILE}.zoom`, String(zoom)); });
+  const zoom = $derived(sized.at);
+  $effect(() => { localStorage.setItem(`${FILE}.view`, view); });
 
   let innerHeight = $state(900);
   let calWidth = $state(1000);
@@ -189,7 +190,7 @@
   }
   /** Into the first chapter: on the map it grows into the calendar (a view transition, where the window can do them). */
   async function enterFirst() {
-    const go = async () => { view = "plan"; zoom = 1; turnTo(data.chapter); await setGuide(tauriDb, "none"); await invalidate("app:plan"); await tick(); };
+    const go = async () => { view = "plan"; turnTo(data.chapter); await setGuide(tauriDb, "none"); await invalidate("app:plan"); await tick(); };
     const move = (document as Document & { startViewTransition?: (f: () => Promise<void>) => { finished: Promise<void> } }).startViewTransition;
     try {
       if (!move || document.hidden || matchMedia("(prefers-reduced-motion: reduce)").matches) return await go();
@@ -334,7 +335,7 @@
     <div class="hd"><h1>{stats ? "Stats" : roam ? "Free Roam" : "Budgets"}</h1></div>
     <TopBar {roam} {scope} onturn={turnStats} {year} onroam={goRoam} onyear={(y) => { year = y; asked = null; }} onweek={(by) => goWeek(addDays(week, by * 7))} onopenday={goWeek} {view} {zoom} {days} {today} {inView} look={data.look} mine={data.mine} coreName={data.core?.name ?? ""} demo={!!data.core?.demo} weekStart={data.weekStart} begins={data.begins} onweekstart={(w) => save(() => setSetting(tauriDb, "weekStart", w), "Weeks begin " + (w === "auto" ? "like this computer's" : w === 1 ? "on Monday" : w === 0 ? "on Sunday" : "on Saturday"))} colorBy={data.colorBy} oncolorby={(by) => save(() => setColorBy(tauriDb, by), by === "event" ? "Colored by event" : data.projects.some((p) => p.typeId) ? "Colored by type" : "Colored by type: click a project's square to give it one")}
       chapters={data.chapters} chapter={data.chapter} pattern={data.pattern} {onpattern} {projects} history={data.blocks} onchapter={goChapter} onrename={renameTo} onstart={startChapter} onremove={dropChapter}
-      onview={(v) => { view = v; asked = null; if (map || stats) goRoam(null); }} onzoom={(z) => { zoom = z; say(`Zoom ${z}×`); }} onstep={(n) => calendar?.stepDays(n)} onjump={(i) => calendar?.jumpTo(i)}
+      onview={(v) => { view = v; asked = null; if (map || stats) goRoam(null); }} onzoom={(z) => { setZoom(z); say(zoomText(z)); }} onstep={(n) => calendar?.stepDays(n)} onjump={(i) => calendar?.jumpTo(i)}
       {onlook} {onplan} {onexport} {onswitch} />
     <div class="hd"><h1>{stats ? "The story" : "Insights"}</h1></div>
   </header>

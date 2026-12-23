@@ -1,5 +1,5 @@
 <script lang="ts">
-  // THE TOP BAR, one line: the views (Act and Plan, where cards are worked on, apart from the ones that look), the zoom and what the colours mean (each event, or its type) on the left; the open chapter (ChapterPick.svelte), the
+  // THE TOP BAR, one line: the views (Plan and Act, where cards are worked on, apart from the ones that look), the zoom and what the colours mean (each event, or its type) on the left; the open chapter (ChapterPick.svelte), the
   // days in view and their months as a strip in the middle, between arrows that move a day at a time, and past an end into
   // the next chapter (after the last one, a + starts a new one; in Free Roam they turn the map's year, or a free week; in Stats the chapter or the year looked at); Settings (a cog) on the right. Settings closes on a press anywhere outside
   // it (heard on its way down: a card keeps its own presses to itself), a right click or Escape.
@@ -80,16 +80,16 @@
 
 <svelte:window onpointerdowncapture={outside} oncontextmenu={() => (open = false)} onkeydown={(e) => { if (e.key === "Escape") open = false; }} />
 
-{#snippet tabs(list: [View, string][])}
-  {#each list as [v, t]}<button type="button" aria-pressed={calendar && view === v} onclick={() => onview(v)}>{t}</button>{/each}
+{#snippet tabs(list: [View, string, string][])}
+  {#each list as [v, t, tip]}<button type="button" aria-pressed={calendar && view === v} title={tip} onclick={() => onview(v)}>{t}</button>{/each}
 {/snippet}
 
 <div class="room"><div class="bar">
   <div class="ctl">
     <div class="views" role="group" aria-label="View">
-    <div class="seg">{@render tabs([["lived", "Act"], ["plan", "Plan"]])}</div>
+    <div class="seg">{@render tabs([["plan", "Plan", "Pencil in and move things around"], ["lived", "Act", "What you did: done cards bright, the rest faded"]])}</div>
     <div class="seg">
-      {@render tabs([["days", "Days"], ["month", "Month"]])}
+      {@render tabs([["days", "Days", "Each day's hours as one bar"], ["month", "Month", "The whole month, each day by its biggest thing"]])}
       <button type="button" aria-pressed={map} title="The map: every chapter, on the year" onclick={() => { if (!map) onroam("year"); }}>Roam</button>
       <button type="button" aria-pressed={stats} title="What your hours say, across everything" onclick={() => { if (!stats) onroam("stats"); }}>Stats</button>
     </div>

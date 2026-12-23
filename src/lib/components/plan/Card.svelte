@@ -1,7 +1,7 @@
 <script lang="ts">
   // A CARD: one block on the calendar. Done = a solid bar on top, an outline in its colour, a tinted body and a ticked
   // box; pencilled = a faint outline and an empty box. Its note, if any, under the name, smaller and lighter. Hours in
-  // the middle when the look says so. Too low for two lines (`units`, quarter hours as drawn), it's one line: the name,
+  // the middle when the look says so (from two hours, or two and a half with a note, so it never runs into the note). Too low for two lines (`units`, quarter hours as drawn), it's one line: the name,
   // then the note; at 3, two close lines. A name with a note under it doesn't wrap until there's room for both. Editing (double click, F2) opens the name with the note below it: Tab between
   // them; Enter or a click elsewhere saves both, Escape cancels. The calendar (Calendar.svelte) does the pointer work; this draws, and says when it's pressed, edited or keyed.
   import type { Block } from "$lib/domain/blocks";
@@ -30,7 +30,7 @@
   const keys = (e: KeyboardEvent) => { e.stopPropagation(); if (e.key === "Enter") finish(true); if (e.key === "Escape") finish(false); };
 </script>
 
-<div bind:this={el} class="card" class:done={block.done} class:short={length < 1} class:small={length >= 1 && length < 2} class:selected class:moving class:editing={renaming} class:line={!renaming && (units <= 2 || (units <= 3 && !block.note))} class:close={!renaming && units === 3 && !!block.note}
+<div bind:this={el} class="card" class:done={block.done} class:short={length < 1} class:small={length >= 1 && (length < 2 || (length < 2.5 && !!block.note))} class:selected class:moving class:editing={renaming} class:line={!renaming && (units <= 2 || (units <= 3 && !block.note))} class:close={!renaming && units === 3 && !!block.note}
   class:sliver={units <= 1 && !renaming} class:noted={!!block.note && units < 6}
   style:--c="var(--c{color})" style:top={hourTop(block.start, copy)} style:height="calc(var(--u) * var(--z) * {length * 4} - 1px)"
   tabindex={twin ? -1 : 0} aria-hidden={twin || undefined} role="button" data-id={block.id} data-label={block.label} aria-label="{block.label}, {clock(block.start)}–{clock(block.end)}, {block.done ? 'done' : 'pencilled'}"
@@ -63,7 +63,7 @@
   .tick{position:absolute; right:3px; top:4px; width:13px; height:13px; line-height:11px; text-align:center; font-size:11px; color:var(--c); cursor:pointer; border:1.5px solid transparent}
   .card:not(.done) .tick{border-color:color-mix(in srgb, var(--c) 45%, transparent); color:transparent}
   .card.done .tick{top:7px}
-  .dur{position:absolute; left:0; right:0; top:50%; transform:translateY(-30%); text-align:center; font-family:var(--hand); font-size:calc(var(--u) * 2 * var(--fs)); font-weight:600; color:color-mix(in srgb, var(--c) var(--num, 75%), var(--num-on, transparent)); pointer-events:none}
+  .dur{position:absolute; left:0; right:0; top:50%; transform:translateY(-30%); text-align:center; font-family:var(--hand); font-size:calc(var(--u) * 2 * var(--fs)); font-weight:600; color:color-mix(in srgb, var(--c) var(--num, 62%), var(--num-on, var(--ink))); pointer-events:none} /* toward the ink: 3:1 on the card in every theme */
   .short .dur{display:none}
   /* small numbers lean towards the ink, to be read on any colour */
   .small .dur,:global(.slim) .dur{color:color-mix(in srgb, var(--c) 45%, var(--ink))}
