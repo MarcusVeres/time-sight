@@ -13,7 +13,8 @@
 
 ## Plan your days
 
-Pencil in what you'd like to do, a week or a month at a time.
+Pencil in what you'd like to do, a week or a month at a time. Ctrl and the scroll wheel (or a pinch) zoom in on the
+days; Shift and the wheel scroll through them.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/plan-dark.webp">

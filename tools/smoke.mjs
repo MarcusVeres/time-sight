@@ -465,14 +465,14 @@ const dayX = (i) => w.js(`document.querySelector('.dh[data-day="${i}"]').getBoun
 const calLeft = await w.js(`document.querySelector(".cal").getBoundingClientRect().left`);
 check("zooming in keeps today in view", (await dayX(0)) > calLeft - 1, String(await dayX(0)));
 await zoomTo("Zoom out");
-// The tabs: Plan, then Act, each saying what it shows on hover. The wheel scrolls the hours at the system's speed; Shift + wheel steps a day;
+// The tabs: Plan, then Act, each saying what it shows on hover. The wheel scrolls the hours at the system's speed; Shift + wheel scrolls the days at the same speed;
 // Ctrl + wheel (or a pinch) is the zoom: it stretches the timeline (or, in Settings, everything); the window only decides how much shows.
 check("the tabs are Plan, Act, Days, Month, Roam, Stats, each with a hint", JSON.stringify(await w.js(`[...document.querySelectorAll('[aria-label="View"] button')].map((b) => b.textContent.trim() + (b.title ? "+" : ""))`)) === JSON.stringify(["Plan+", "Act+", "Days+", "Month+", "Roam+", "Stats+"]),
   JSON.stringify(await w.js(`[...document.querySelectorAll('[aria-label="View"] button')].map((b) => b.textContent.trim())`)));
 const wheel = (opts) => w.js(`(() => { const e = new WheelEvent("wheel", { bubbles: true, cancelable: true, ...${JSON.stringify(opts)} });
   document.querySelector(".cal").dispatchEvent(e); return e.defaultPrevented; })()`);
 check("a plain wheel is left to the system", (await wheel({ deltaY: 100 })) === false);
-check("Shift + wheel steps a day", (await wheel({ deltaY: 100, shiftKey: true })) === true);
+check("Shift + wheel is the system's too: the days, at the speed of the hours", (await wheel({ deltaY: 100, shiftKey: true })) === false);
 const unit = () => w.js(`getComputedStyle(document.documentElement).getPropertyValue("--u").trim()`);
 const row = () => w.js(`Math.round(document.querySelector(".hours").getBoundingClientRect().height / 96)`);
 check("the zoom starts at 1×: a 13-pixel unit and a 13-pixel quarter hour, whatever the window", (await unit()) === "13px" && (await row()) === 13, `${await unit()} ${await row()}`);

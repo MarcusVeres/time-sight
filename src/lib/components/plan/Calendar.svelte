@@ -15,8 +15,8 @@
   // them; the now line on today. Cards: a click selects and lifts one (only it can be resized), a drag moves it with a
   // shadow (across days too), its edges resize it, its box marks it done, a double click or F2 renames it, a middle click
   // or Delete erases it (Undo on the status line). A click or a drag on an empty stretch goes to the page
-  // (onclickday, ondragday), which fills it. The wheel scrolls the hours at the system's speed; Shift + wheel: a
-  // day (Ctrl + wheel is the zoom's, +layout.svelte). Times snap to the quarter hour.
+  // (onclickday, ondragday), which fills it. The wheel scrolls the hours at the system's speed; Shift + wheel the
+  // days, at the same speed (Ctrl + wheel is the zoom's, +layout.svelte). Times snap to the quarter hour.
   import Card from "./Card.svelte";
   import DayTile from "./DayTile.svelte";
   import { moveBlock, eraseBlock, restoreBlock, setDone, setNote, type Block } from "$lib/domain/blocks";
@@ -120,18 +120,6 @@
   const goHour = (hour: number) => cal?.scrollTo({ top: nearest(hour, cal.scrollTop / hourPx(), gap) * hourPx(), behavior: "smooth" });
   export function stepDays(n: number) { cal?.scrollBy({ left: n * size.dw, behavior: "smooth" }); }
   export function jumpTo(i: number) { cal?.scrollTo({ left: i * size.dw, behavior: "smooth" }); }
-  // Up and down is the system's own scrolling (a smooth slide per notch lost distance on a quick wheel); sideways, a
-  // day at a time.
-  function wheel(e: WheelEvent) {
-    if (e.ctrlKey || e.metaKey) return; // the zoom's
-    const sideways = e.shiftKey || Math.abs(e.deltaX) > Math.abs(e.deltaY);
-    if (!sideways || !cal) return;
-    const dir = Math.sign(e.deltaX || e.deltaY);
-    if (!dir) return;
-    e.preventDefault();
-    cal.scrollBy({ left: dir * size.dw, behavior: "smooth" });
-  }
-
   // ---- what the right click and Escape put away (the page asks first for its own things) ----
   export function cancel(): boolean {
     if (drop()) return true;
@@ -260,7 +248,7 @@
 
 <svelte:window onpointermove={pointermove} onpointerup={pointerup} onpointercancel={drop} onblur={drop} onmousemove={mousemove} onmouseup={mouseup} onmousedown={outside} />
 
-<div class="cal" class:slim={size.slim} class:compact={size.compact} bind:this={cal} onscroll={report} onscrollend={settle} onwheel={wheel}>
+<div class="cal" class:slim={size.slim} class:compact={size.compact} bind:this={cal} onscroll={report} onscrollend={settle}>
   <div class="calgrid paper-local" style:--days={days.length}>
     <div class="corner paper">
       <button type="button" title="Up to 00:00" aria-label="Scroll to midnight" onclick={() => goHour(0)}>▲ 00</button>

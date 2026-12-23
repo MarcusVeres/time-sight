@@ -12,7 +12,7 @@ import { connect, sleep } from "./window.mjs";
 if (!process.argv[2]) { console.error("Usage: node tools/pictures.mjs <scratch folder>"); process.exit(2); }
 const scratch = resolve(process.argv[2]), vault = join(scratch, "vault-pictures"), frames = join(scratch, "frames");
 const out = resolve("docs/screenshots"), brand = JSON.parse(readFileSync("brand.json", "utf8"));
-const W = 1600, H = 1000, FPS = 16;
+const W = 1800, H = 1000, FPS = 16; // wide enough for the demo's ten days at 1x
 mkdirSync(out, { recursive: true });
 
 const w = await connect();
