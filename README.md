@@ -48,13 +48,22 @@ Six themes to start from. Change the colors, fonts, patterns and sizes as you li
 ## Get started
 
 1. **Download** Time Sight from [Releases](https://github.com/MarcusVeres/time-sight/releases/latest).
-2. **Install it.** The app isn't signed yet, so your computer may warn you the first time.
+2. **Install it.** The app isn't signed yet, so your computer may warn you the first time ([why?](#beware-you-will-be-warned)).
    On Windows, click **More info**, then **Run anyway**. On a Mac, go to **System Settings → Privacy & Security** and
    click **Open Anyway**. The release page says which file is for your computer.
 3. **Open Time Sight.** Choose **Demo** to look around, or **New** to start your own.
 
 **To update,** click **Check for updates** at the bottom of Settings (from version 0.5.0). Or download the newest installer
 from [Releases](https://github.com/MarcusVeres/time-sight/releases/latest) and run it. Either way your data stays where it is.
+
+### Beware: you will be warned
+
+Windows and macOS warn you about any app whose maker hasn't paid for a signature. Apple charges $99 a year for one, and
+Microsoft's costs a yearly fee too, even for free software.
+
+The warning means "we do not know who made this, but we _could_... for MONEY!" You don't have to take anyone's word for
+it: all the code is here, every installer is built by GitHub from this code (each build is under
+[Actions](https://github.com/MarcusVeres/time-sight/actions)), and the app sends nothing anywhere.
 
 ### Or let an AI walk you through it
 

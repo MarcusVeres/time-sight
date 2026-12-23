@@ -2,6 +2,8 @@ Download the one for your computer below, then open Time Sight and choose **Demo
 
 Already have Time Sight? Run the new one the same way: it updates in place, and your data stays where it is.
 
+Your computer may warn you the first time, because the app isn't signed: signing costs a yearly fee, even for free software. [Why, and why it's safe](https://github.com/MarcusVeres/time-sight#beware-you-will-be-warned).
+
 **Windows:** `Time.Sight_…_x64-setup.exe`. Run it. Windows may say it protected your PC, because the app isn't signed yet: click **More info**, then **Run anyway**.
 
 **Mac:** `Time.Sight_…_universal.dmg`, for Apple silicon and Intel. Open it and drag Time Sight to Applications. The first time you open it, macOS says it can't check the app, because it isn't signed yet: click **Done**, then go to **System Settings → Privacy & Security**, scroll down, and click **Open Anyway**.
