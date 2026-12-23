@@ -62,7 +62,7 @@
   // The hours in view, to the whole hour (so a scroll redraws the cards only when an hour goes by).
   let view = $state({ top: 24 * MIDDLE, hours: 24 });
   const hourPx = () => size.u * 4 * size.zv;
-  const gapAt = (zv: number) => GAP_UNITS / (4 * zv); // the seam's gap, in hours at a zoom
+  const gapAt = (_zv: number) => GAP_UNITS / 4; // the seam's gap, in hours: one row, at every zoom
   const gap = $derived(gapAt(size.zv));
   $effect(() => {
     const { u, zv, calu, dw } = size;
@@ -255,7 +255,7 @@
     if (picked !== null && !(e.target as HTMLElement).closest?.(".card, .track")) picked = null;
   }
   const shown = $derived(dragSel ?? selection);
-  const lines = $derived(Array.from({ length: 24 }, (_, h) => h).filter((h) => h % 2 === 0 || size.u >= 20));
+  const lines = $derived(Array.from({ length: 24 }, (_, h) => h).filter((h) => h % 2 === 0 || size.u * size.zv >= 18));
 </script>
 
 <svelte:window onpointermove={pointermove} onpointerup={pointerup} onpointercancel={drop} onblur={drop} onmousemove={mousemove} onmouseup={mouseup} onmousedown={outside} />
@@ -274,12 +274,12 @@
     {/each}
     <div class="gutter paper">
       {#each copies as k}
-        {#each lines as h}<span class="h" class:midnight={h === 0} style:top={h === 0 ? `calc(${pos(0, k)} - var(--u) * ${GAP_UNITS / 2})` : pos(h, k)}>{clock(h)}</span>{/each}
+        {#each lines as h}<span class="h" class:midnight={h === 0} style:top={h === 0 ? `calc(${pos(0, k)} - var(--u) * var(--z) * ${GAP_UNITS / 2})` : pos(h, k)}>{clock(h)}</span>{/each}
         <span class="moon" style:top={pos(plan.wake, k)} title="Usual wake-up">☾</span><span class="moon" style:top={pos(plan.bed, k)} title="Usual bedtime">☾</span>
       {/each}
     </div>
     <div class="hourlines">
-      {#each copies as k}<div class="hours" style:top={pos(0, k)} style:height={span(0, 24)}></div><div class="seam" style:top={pos(24, k)} style:height="calc(var(--u) * {GAP_UNITS} + 1px)"></div>{/each}
+      {#each copies as k}<div class="hours" style:top={pos(0, k)} style:height={span(0, 24)}></div><div class="seam" style:top={pos(24, k)} style:height="calc(var(--u) * var(--z) * {GAP_UNITS} + 1px)"></div>{/each}
     </div>
     {#each days as day, i (day)}
       {@const [wake, bed] = sleepEdges(blocks, day, plan)}
@@ -311,7 +311,8 @@
 <style>
   .cal{height:100%; overflow:auto; scrollbar-width:none; position:relative}
   .cal::-webkit-scrollbar{display:none}
-  .calgrid{display:grid; grid-template-columns:calc(var(--u) * 5) repeat(var(--days), var(--dw)); grid-template-rows:calc(var(--u) * 5) calc(var(--u) * 5 * (96 * var(--z) + 1)); position:relative} /* COPIES times 96 quarter hours and the gap */
+  /* the paper's rows stretch with the hours (--zy, app.css), so a card always sits on them */
+  .calgrid{--zy:var(--z); display:grid; grid-template-columns:calc(var(--u) * 5) repeat(var(--days), var(--dw)); grid-template-rows:calc(var(--u) * 5) calc(var(--u) * var(--z) * 485); position:relative; --pyo:calc(var(--u) * 5)} /* COPIES times 96 rows and the gap; the paper's rows start under the day tiles */
   .corner{position:sticky; left:0; top:0; z-index:12; height:calc(var(--u) * 5); display:flex; flex-direction:column; align-items:flex-start; justify-content:flex-end; padding-bottom:4px; grid-row:1; grid-column:1}
   .corner button{border:0; background:none; padding:0 2px; font-size:calc(var(--u) * .9 * var(--fs)); line-height:calc(var(--u) * 1.4); color:var(--faint); cursor:pointer}
   .corner button:hover{color:var(--ink)}

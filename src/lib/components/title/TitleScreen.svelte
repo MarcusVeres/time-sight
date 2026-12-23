@@ -2,7 +2,7 @@
   // THE TITLE SCREEN, like a game's (Marcus, 2026-12-21): Demo, New, Load; Settings, About, Quit; and first of all, once
   // there's something to go on with, Continue. Light and dark in the corner, one click, so it's comfortable from the start
   // (a core made or a demo opened here begins with that look). Shown while nothing is open. The arrow keys walk the menu;
-  // Escape comes back to it. Its text is sized by the zoom (13.5 px at 1x, as on a 1920x1080 screen in full). The words are for someone who has never seen the app: no "core" and no "vault".
+  // Escape comes back to it. Its text is 13.5 px (as on a 1920x1080 screen in full), zoomed only when the zoom sizes everything. The words are for someone who has never seen the app: no "core" and no "vault".
   import { NAME } from "$lib/brand";
   import { onMount } from "svelte";
   import logo from "../../../../src-tauri/app-icon.svg?url";
@@ -72,7 +72,7 @@
 
 <svelte:window onkeydown={key} />
 
-<main class="title paper" style:--t="{13.5 * zoom.at}px">
+<main class="title paper" style:--t="{13.5 * (zoom.all ? zoom.at : 1)}px">
   <div class="shades" role="group" aria-label="Light or dark">
     <button type="button" aria-pressed={look === "light"} aria-label="Light" title="Light" onclick={() => pickShade("light")}>
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" /></svg></button>

@@ -466,7 +466,7 @@ const calLeft = await w.js(`document.querySelector(".cal").getBoundingClientRect
 check("zooming in keeps today in view", (await dayX(0)) > calLeft - 1, String(await dayX(0)));
 await zoomTo("Zoom out");
 // The tabs: Plan, then Act, each saying what it shows on hover. The wheel scrolls the hours at the system's speed; Shift + wheel steps a day;
-// Ctrl + wheel (or a pinch) is the zoom, which sizes everything, while the window only decides how much shows.
+// Ctrl + wheel (or a pinch) is the zoom: it stretches the timeline (or, in Settings, everything); the window only decides how much shows.
 check("the tabs are Plan, Act, Days, Month, Roam, Stats, each with a hint", JSON.stringify(await w.js(`[...document.querySelectorAll('[aria-label="View"] button')].map((b) => b.textContent.trim() + (b.title ? "+" : ""))`)) === JSON.stringify(["Plan+", "Act+", "Days+", "Month+", "Roam+", "Stats+"]),
   JSON.stringify(await w.js(`[...document.querySelectorAll('[aria-label="View"] button')].map((b) => b.textContent.trim())`)));
 const wheel = (opts) => w.js(`(() => { const e = new WheelEvent("wheel", { bubbles: true, cancelable: true, ...${JSON.stringify(opts)} });
@@ -474,12 +474,19 @@ const wheel = (opts) => w.js(`(() => { const e = new WheelEvent("wheel", { bubbl
 check("a plain wheel is left to the system", (await wheel({ deltaY: 100 })) === false);
 check("Shift + wheel steps a day", (await wheel({ deltaY: 100, shiftKey: true })) === true);
 const unit = () => w.js(`getComputedStyle(document.documentElement).getPropertyValue("--u").trim()`);
-check("the zoom starts at 1×: a 13-pixel unit, whatever the window", (await unit()) === "13px", await unit());
+const row = () => w.js(`Math.round(document.querySelector(".hours").getBoundingClientRect().height / 96)`);
+check("the zoom starts at 1×: a 13-pixel unit and a 13-pixel quarter hour, whatever the window", (await unit()) === "13px" && (await row()) === 13, `${await unit()} ${await row()}`);
 await wheel({ deltaY: -100, ctrlKey: true });
-await shows("Zoom 1.1×");
-check("Ctrl + wheel zooms: everything a size up", (await unit()) === "14px", await unit());
+await shows("Zoom 1.25×");
+check("Ctrl + wheel zooms the timeline only: taller hours, the same text", (await unit()) === "13px" && (await row()) === 16, `${await unit()} ${await row()}`);
+await click("Settings");
+await pick("What the zoom sizes", "all");
+await shows("Zoom sizes everything at once");
+check("asked to, it sizes everything at once", (await unit()) === "16px" && (await row()) === 16, `${await unit()} ${await row()}`);
+await pick("What the zoom sizes", "timeline");
+await click("Settings");
 await w.js(`window.dispatchEvent(new KeyboardEvent("keydown", { key: "0", ctrlKey: true, bubbles: true, cancelable: true })); 1`);
-await w.until(`getComputedStyle(document.documentElement).getPropertyValue("--u").trim() === "13px"`, "Ctrl + 0 back to 1×");
+await w.until(`Math.round(document.querySelector(".hours").getBoundingClientRect().height / 96) === 13`, "Ctrl + 0 back to 1×");
 await w.send("Emulation.setDeviceMetricsOverride", { width: 1100, height: 650, deviceScaleFactor: 1, mobile: false });
 await sleep(400);
 check("a smaller window shows less, at the same size", (await unit()) === "13px" && (await w.js(`document.querySelector(".cal").clientHeight < 600`)), await unit());

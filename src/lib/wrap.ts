@@ -5,14 +5,15 @@
 
 export const COPIES = 5;
 export const MIDDLE = 2;
-/** The gap, in units (lib/units.ts): one square of the paper, so its lines stay in step. The same at every zoom. */
+/** The gap, in rows (a row: a quarter hour, the unit stretched by the zoom, lib/units.ts): one row of the paper, so its
+ *  lines stay in step in every copy. The same number of hours at every zoom. */
 export const GAP_UNITS = 1;
 
 const DAY = 24;
 
-/** Where an hour of a copy is, as CSS (--u the unit, --z the whole zoom step). */
+/** Where an hour of a copy is, as CSS (--u the unit, --z how far the zoom stretches it: a row is u times z). */
 export const hourTop = (hour: number, copy: number): string =>
-  `calc(var(--u) * (${copy} * (${DAY * 4} * var(--z) + ${GAP_UNITS}) + ${hour * 4} * var(--z)))`;
+  `calc(var(--u) * var(--z) * ${copy * (DAY * 4 + GAP_UNITS) + hour * 4})`;
 
 /** The copy a position is in; the gap belongs to the day above it. */
 export const copyOf = (at: number, gap: number): number => Math.max(0, Math.min(COPIES - 1, Math.floor(at / (DAY + gap))));

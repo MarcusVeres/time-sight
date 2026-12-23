@@ -92,7 +92,7 @@
   // What's counted beside it: the calendar's days, the map's year, or everything; and the chapters there.
   const blocks = $derived(roam === "years" ? data.blocks : roam === "year" ? data.blocks.filter((b) => b.day.startsWith(`${year}-`)) : inPlan(data.blocks, open));
   const around = $derived(roam === "years" ? data.chapters : bands(data.chapters, ...((roam === "year" ? [`${year}-01-01`, `${year}-12-31`] : [open.first, open.last]) as [string, string])).map((b) => b.chapter));
-  const size = $derived(units({ innerHeight, calWidth, days: days.length, zoom }));
+  const size = $derived(units({ innerHeight, calWidth, days: days.length, zoom, all: sized.all }));
   // Every part of the screen draws these: coloured by event or by type in this one place (types.ts).
   const projects = $derived(paint(data.projects, data.types, data.colorBy));
   const span = $derived(period(scope, data.chapter, year, data.blocks, today));

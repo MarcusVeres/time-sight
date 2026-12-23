@@ -9,6 +9,8 @@
   import { isChanged, LIGHT, THEMES as LOOKS, type Look, type ThemeName } from "$lib/look";
   import type { WeekStart } from "$lib/domain/settings";
   import { isFull, setFull } from "$lib/window";
+  import { say } from "$lib/status.svelte";
+  import { setZoomAll, zoom } from "$lib/zoom.svelte";
   import { LENGTHS } from "./NewChapter.svelte";
 
   let { look, mine, plan, coreName, demo, weekStart, onweekstart, pattern, onpattern, onlook, onplan, only, onremove, onexport, onswitch }: {
@@ -82,6 +84,10 @@
   <label>Window
     <select aria-label="Window" value={isFull() ? "full" : "window"} onchange={(e) => setFull(value(e) === "full")}>
       <option value="window">In a window</option><option value="full">Full screen (F11)</option>
+    </select></label>
+  <label>Zoom
+    <select aria-label="What the zoom sizes" value={zoom.all ? "all" : "timeline"} onchange={(e) => { setZoomAll(value(e) === "all"); say(value(e) === "all" ? "Zoom sizes everything at once" : "Zoom sizes the timeline only"); }}>
+      <option value="timeline">The timeline only</option><option value="all">Everything at once</option>
     </select></label>
 
   {#if plan}

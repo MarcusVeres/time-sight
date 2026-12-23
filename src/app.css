@@ -130,13 +130,14 @@
 /* ---------- the grid ---------- */
 :root{ --u:11px; --z:1; --dw:80px; --pa:.02; --fs:1; --hs:1; --calu:73; }
 :root{ --c0:var(--cnew); } /* a project without a type, coloured by type: grey */
-:root[data-pattern="grid"]{ --paper:linear-gradient(to right, rgb(from var(--pat) r g b / var(--pa)) 1px, transparent 1px), linear-gradient(to bottom, rgb(from var(--pat) r g b / var(--pa)) 1px, transparent 1px); --pp:0 0; --ps:var(--u) var(--u); }
-:root[data-pattern="dots"]{ --paper:radial-gradient(circle at center, rgb(from var(--pat) r g b / calc(var(--pa) * 1.8)) 1px, transparent 1.4px); --pp:calc(var(--u) / -2) calc(var(--u) / -2); --ps:var(--u) var(--u); }
-:root[data-pattern="ruled"]{ --paper:linear-gradient(to bottom, rgb(from var(--pat) r g b / var(--pa)) 1px, transparent 1px); --pp:0 0; --ps:var(--u) var(--u); }
-:root[data-pattern="hours"]{ --paper:linear-gradient(to right, rgb(from var(--pat) r g b / var(--pa)) 1px, transparent 1px), linear-gradient(to bottom, rgb(from var(--pat) r g b / var(--pa)) 1px, transparent 1px); --pp:0 0; --ps:calc(var(--u) * 4) calc(var(--u) * 4); }
-:root[data-pattern="none"]{ --paper:none; --pp:0 0; --ps:var(--u) var(--u); }
-.paper{background-color:var(--bg); background-image:var(--paper); background-size:var(--ps); background-position:var(--pp); background-attachment:fixed}
-.paper-local{background-color:var(--bg); background-image:var(--paper); background-size:var(--ps); background-position:var(--pp)}
+:root[data-pattern="grid"]{ --paper:linear-gradient(to right, rgb(from var(--pat) r g b / var(--pa)) 1px, transparent 1px), linear-gradient(to bottom, rgb(from var(--pat) r g b / var(--pa)) 1px, transparent 1px); --px:0px; --py:0; --pw:var(--u); --ph:var(--u); }
+:root[data-pattern="dots"]{ --paper:radial-gradient(circle at center, rgb(from var(--pat) r g b / calc(var(--pa) * 1.8)) 1px, transparent 1.4px); --px:calc(var(--u) / -2); --py:-.5; --pw:var(--u); --ph:var(--u); }
+:root[data-pattern="ruled"]{ --paper:linear-gradient(to bottom, rgb(from var(--pat) r g b / var(--pa)) 1px, transparent 1px); --px:0px; --py:0; --pw:var(--u); --ph:var(--u); }
+:root[data-pattern="hours"]{ --paper:linear-gradient(to right, rgb(from var(--pat) r g b / var(--pa)) 1px, transparent 1px), linear-gradient(to bottom, rgb(from var(--pat) r g b / var(--pa)) 1px, transparent 1px); --px:0px; --py:0; --pw:calc(var(--u) * 4); --ph:calc(var(--u) * 4); }
+:root[data-pattern="none"]{ --paper:none; --px:0px; --py:0; --pw:var(--u); --ph:var(--u); }
+.paper{background-color:var(--bg); background-image:var(--paper); background-size:var(--pw) calc(var(--ph) * var(--zy, 1)); background-position:var(--px) calc(var(--ph) * var(--zy, 1) * var(--py)); background-attachment:fixed}
+.paper-local{background-color:var(--bg); background-image:var(--paper); background-size:var(--pw) calc(var(--ph) * var(--zy, 1)); background-position:var(--px) calc(var(--ph) * var(--zy, 1) * var(--py) + var(--pyo, 0px))}
+/* --pyo: where its rows start; --zy: how far the rows are stretched where the paper is drawn (the calendar's, by the zoom); 1 elsewhere */
 
 
 /* the title screen's names, on the palette */
